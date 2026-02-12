@@ -1,9 +1,10 @@
 import pygame
+from config import *
 
 class Slider:
     def __init__(self, x, y, width, min_val, max_val, value, label, tooltip=""):
-        self.rect = pygame.Rect(x, y, width, 6)
-        self.handle_radius = 8
+        self.rect = pygame.Rect(x, y, width, SLIDER_TRACK_HEIGHT)
+        self.handle_radius = SLIDER_HANDLE_RADIUS
         self.min = min_val
         self.max = max_val
         self.value = value
@@ -31,35 +32,37 @@ class Slider:
     
     def draw(self, surface, font, label_override=None):
         label_text = label_override if label_override else self.label
-        label_surf = font.render(f"{label_text}: {self.value:.4f}", True, (220, 220, 220))
-        surface.blit(label_surf, (self.rect.x, self.rect.y - 22))
+        label_surf = font.render(f"{label_text}: {self.value:.4f}", True, TEXT_SECONDARY)
+        surface.blit(label_surf, (self.rect.x, self.rect.y - SLIDER_TRACK_HEIGHT - SPACE_SM))
         
-        pygame.draw.rect(surface, (100, 100, 100), self.rect)
+        pygame.draw.rect(surface, BG_BUTTON, self.rect, border_radius=RADIUS_SM)
         
-        handle_color = (220, 220, 220) if self.hovered else (200, 200, 200)
+        handle_color = ACCENT_HOVER if self.hovered else ACCENT_PRIMARY
         pygame.draw.circle(surface, handle_color, self._handle_rect().center, self.handle_radius)
+        pygame.draw.circle(surface, ACCENT_BORDER, self._handle_rect().center, self.handle_radius, BORDER_THIN)
         
         if self.hovered and self.tooltip:
             self._draw_tooltip(surface)
     
     def _draw_tooltip(self, surface):
-        tooltip_surf = self.tooltip_font.render(self.tooltip, True, (255, 255, 255))
-        padding = 8
+        tooltip_surf = self.tooltip_font.render(self.tooltip, True, TEXT_PRIMARY)
+        padding = TOOLTIP_PADDING
         tooltip_width = tooltip_surf.get_width() + padding * 2
         tooltip_height = tooltip_surf.get_height() + padding * 2
         
         tooltip_x = self.rect.centerx - tooltip_width // 2
-        tooltip_y = self.rect.y - tooltip_height - 10
+        tooltip_y = self.rect.y + tooltip_height + SPACE_XS
         
         tooltip_rect = pygame.Rect(tooltip_x, tooltip_y, tooltip_width, tooltip_height)
         
-        pygame.draw.rect(surface, (50, 50, 60), tooltip_rect, border_radius=6)
-        pygame.draw.rect(surface, (120, 120, 140), tooltip_rect, 1, border_radius=6)
-       
+        pygame.draw.rect(surface, BG_BUTTON, tooltip_rect, border_radius=RADIUS_SM)
+        pygame.draw.rect(surface, ACCENT_BORDER, tooltip_rect, BORDER_THIN, border_radius=RADIUS_SM)
+        
         text_pos = (tooltip_x + padding, tooltip_y + padding)
         surface.blit(tooltip_surf, text_pos)
     
     def _handle_rect(self):
         ratio = (self.value - self.min) / (self.max - self.min)
         x = self.rect.left + ratio * self.rect.width
-        return pygame.Rect(x - 8, self.rect.centery - 8, 16, 16)
+        return pygame.Rect(x - self.handle_radius, self.rect.centery - self.handle_radius,
+                           self.handle_radius * 2, self.handle_radius * 2)

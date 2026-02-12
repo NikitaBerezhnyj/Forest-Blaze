@@ -32,7 +32,7 @@ def main():
     pygame.init()
     
     screen = pygame.display.set_mode(
-        (DEFAULT_WINDOW_WIDTH, DEFAULT_WINDOW_HEIGHT), 
+        (DEFAULT_WINDOW_WIDTH, DEFAULT_WINDOW_HEIGHT),
         pygame.RESIZABLE
     )
     pygame.display.set_caption("Forest Blaze")
@@ -109,6 +109,7 @@ def main():
                     
                     in_welcome = False
             
+            screen.fill(BG_DARKEST)
             welcome.draw(screen)
             pygame.display.flip()
             clock.tick(FPS)
@@ -161,7 +162,7 @@ def main():
                 sim.params.update(ui.get_params())
                 sim.step()
             
-            screen.fill((0, 0, 0))
+            screen.fill(BG_DARKEST)
             renderer.draw()
             ui.draw(screen, grid)
             

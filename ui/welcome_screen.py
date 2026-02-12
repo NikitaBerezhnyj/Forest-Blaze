@@ -6,12 +6,10 @@ class WelcomeScreen:
         self.screen_width = screen_width
         self.screen_height = screen_height
         
-        # Адаптивні розміри шрифтів
-        self.font_title = pygame.font.SysFont(None, max(48, min(72, screen_height // 10)))
-        self.font_subtitle = pygame.font.SysFont(None, max(24, min(32, screen_height // 22)))
-        self.font_text = pygame.font.SysFont(None, max(18, min(24, screen_height // 30)))
+        self.font_title = pygame.font.SysFont(None, max(FONT_SIZE_H1, min(FONT_SIZE_H1 + 12, screen_height // 10)))
+        self.font_subtitle = pygame.font.SysFont(None, max(FONT_SIZE_H2, min(FONT_SIZE_H2 + 4, screen_height // 22)))
+        self.font_text = pygame.font.SysFont(None, max(FONT_SIZE_SMALL, min(FONT_SIZE_BODY, screen_height // 30)))
         
-        # Опції
         self.grid_options = [50, 100, 150, 200]
         self.selected_grid = 1
         
@@ -21,26 +19,17 @@ class WelcomeScreen:
         self._create_layout()
         
     def _create_layout(self):
-        """Створює адаптивний layout для всіх елементів"""
-        # Визначаємо доступний простір
-        content_width = min(600, self.screen_width - 40)
+        content_width = min(600, self.screen_width - SPACE_LG)
         
-        # Кнопка Start
-        btn_width = min(300, content_width)
-        btn_height = max(50, min(60, self.screen_height // 12))
+        btn_width = min(BUTTON_WIDTH_STANDARD, content_width)
+        btn_height = max(BUTTON_HEIGHT, min(BUTTON_HEIGHT + 20, self.screen_height // 12))
         
-        # Позиціонування по вертикалі (адаптивно)
-        title_y = max(80, self.screen_height * 0.15)
-        subtitle_y = title_y + 50
+        title_y = max(SPACE_XL, self.screen_height * 0.15)
+        subtitle_y = title_y + SPACE_XL
         
-        # Секція Grid Size
-        grid_section_y = max(subtitle_y + 80, self.screen_height * 0.4)
-        
-        # Секція Density
-        density_section_y = grid_section_y + 120
-        
-        # Кнопка Start
-        start_btn_y = max(density_section_y + 120, self.screen_height * 0.75)
+        grid_section_y = max(subtitle_y + SPACE_XL, self.screen_height * 0.4)
+        density_section_y = grid_section_y + 4 * SPACE_MD
+        start_btn_y = max(density_section_y + 4 * SPACE_MD, self.screen_height * 0.75)
         
         self.start_btn = pygame.Rect(
             self.screen_width // 2 - btn_width // 2,
@@ -49,11 +38,9 @@ class WelcomeScreen:
             btn_height
         )
         
-        # Grid size buttons - адаптивні
         self.grid_btns = []
-        btn_size = min(100, (content_width - 30) // 4)
-        spacing = min(20, (content_width - btn_size * 4) // 3)
-        
+        btn_size = min(100, (content_width - 3 * SPACE_MD) // 4)
+        spacing = min(SPACE_MD, (content_width - btn_size * 4) // 3)
         start_x = self.screen_width // 2 - (btn_size * 4 + spacing * 3) // 2
         
         for i in range(len(self.grid_options)):
@@ -61,24 +48,22 @@ class WelcomeScreen:
                 start_x + i * (btn_size + spacing),
                 grid_section_y,
                 btn_size,
-                max(35, min(40, self.screen_height // 18))
+                max(BUTTON_HEIGHT - 5, min(BUTTON_HEIGHT, self.screen_height // 18))
             )
             self.grid_btns.append(btn)
         
-        # Density buttons - такі ж адаптивні
         self.density_btns = []
         for i in range(len(self.density_options)):
             btn = pygame.Rect(
                 start_x + i * (btn_size + spacing),
                 density_section_y,
                 btn_size,
-                max(35, min(40, self.screen_height // 18))
+                max(BUTTON_HEIGHT - 5, min(BUTTON_HEIGHT, self.screen_height // 18))
             )
             self.density_btns.append(btn)
         
-        # Зберігаємо позиції для лейблів
-        self.grid_label_pos = (start_x, grid_section_y - 30)
-        self.density_label_pos = (start_x, density_section_y - 30)
+        self.grid_label_pos = (start_x, grid_section_y - SPACE_MD)
+        self.density_label_pos = (start_x, density_section_y - SPACE_MD)
         self.title_y = title_y
         self.subtitle_y = subtitle_y
     
@@ -98,49 +83,44 @@ class WelcomeScreen:
         return False
     
     def draw(self, surface):
-        surface.fill((15, 15, 25))
+        surface.fill(BG_DARKEST)
         
-        # Заголовок
-        title = self.font_title.render("Forest Blaze", True, (240, 240, 240))
+        title = self.font_title.render("Forest Blaze", True, TEXT_PRIMARY)
         title_rect = title.get_rect(center=(self.screen_width // 2, self.title_y))
         surface.blit(title, title_rect)
         
-        # Підзаголовок
-        subtitle = self.font_subtitle.render("A Self-Regulating Ecosystem Model", True, (180, 180, 180))
+        subtitle = self.font_subtitle.render("A Self-Regulating Ecosystem Model", True, TEXT_SECONDARY)
         subtitle_rect = subtitle.get_rect(center=(self.screen_width // 2, self.subtitle_y))
         surface.blit(subtitle, subtitle_rect)
         
-        # Grid Size Section
-        label1 = self.font_text.render("Grid Size:", True, (200, 200, 200))
+        label1 = self.font_text.render("Grid Size:", True, TEXT_SECONDARY)
         surface.blit(label1, self.grid_label_pos)
         
-        for i, (btn, size) in enumerate(zip(self.grid_btns, self.grid_options)):
-            color = COLOR_ACCENT if i == self.selected_grid else (60, 60, 60)
-            pygame.draw.rect(surface, color, btn, border_radius=8)
-            pygame.draw.rect(surface, (120, 120, 120), btn, 2, border_radius=8)
-            
-            text = self.font_text.render(f"{size}x{size}", True, (240, 240, 240))
-            text_rect = text.get_rect(center=btn.center)
-            surface.blit(text, text_rect)
-        
-        # Tree Density Section
-        label2 = self.font_text.render("Initial Tree Density:", True, (200, 200, 200))
+        label2 = self.font_text.render("Initial Tree Density:", True, TEXT_SECONDARY)
         surface.blit(label2, self.density_label_pos)
         
-        for i, (btn, dens) in enumerate(zip(self.density_btns, self.density_options)):
-            color = COLOR_ACCENT if i == self.selected_density else (60, 60, 60)
-            pygame.draw.rect(surface, color, btn, border_radius=8)
-            pygame.draw.rect(surface, (120, 120, 120), btn, 2, border_radius=8)
+        for i, (btn, size) in enumerate(zip(self.grid_btns, self.grid_options)):
+            color = COLOR_ACCENT if i == self.selected_grid else BG_BUTTON
+            pygame.draw.rect(surface, color, btn, border_radius=RADIUS_MD)
+            pygame.draw.rect(surface, ACCENT_BORDER, btn, BORDER_MEDIUM, border_radius=RADIUS_MD)
             
-            text = self.font_text.render(f"{int(dens*100)}%", True, (240, 240, 240))
+            text = self.font_text.render(f"{size}x{size}", True, TEXT_PRIMARY)
             text_rect = text.get_rect(center=btn.center)
             surface.blit(text, text_rect)
         
-        # Start кнопка
-        pygame.draw.rect(surface, COLOR_ACCENT, self.start_btn, border_radius=12)
-        pygame.draw.rect(surface, (100, 160, 200), self.start_btn, 3, border_radius=12)
+        for i, (btn, dens) in enumerate(zip(self.density_btns, self.density_options)):
+            color = COLOR_ACCENT if i == self.selected_density else BG_BUTTON
+            pygame.draw.rect(surface, color, btn, border_radius=RADIUS_MD)
+            pygame.draw.rect(surface, ACCENT_BORDER, btn, BORDER_MEDIUM, border_radius=RADIUS_MD)
+            
+            text = self.font_text.render(f"{int(dens*100)}%", True, TEXT_PRIMARY)
+            text_rect = text.get_rect(center=btn.center)
+            surface.blit(text, text_rect)
         
-        start_text = self.font_subtitle.render("Start Simulation", True, (255, 255, 255))
+        pygame.draw.rect(surface, COLOR_ACCENT, self.start_btn, border_radius=RADIUS_LG)
+        pygame.draw.rect(surface, ACCENT_HOVER, self.start_btn, BORDER_MEDIUM, border_radius=RADIUS_LG)
+        
+        start_text = self.font_subtitle.render("Start Simulation", True, TEXT_PRIMARY)
         start_rect = start_text.get_rect(center=self.start_btn.center)
         surface.blit(start_text, start_rect)
     
