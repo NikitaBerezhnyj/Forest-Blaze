@@ -10,8 +10,8 @@ class WelcomeScreen:
         self.font_subtitle = pygame.font.SysFont(None, max(FONT_SIZE_H2, min(FONT_SIZE_H2 + 4, screen_height // 22)))
         self.font_text = pygame.font.SysFont(None, max(FONT_SIZE_SMALL, min(FONT_SIZE_BODY, screen_height // 30)))
         
-        self.grid_options = [50, 100, 150, 200]
-        self.selected_grid = 1
+        self.grid_options = [100, 150, 200, 250]
+        self.selected_grid = 0
         
         self.density_options = [0, 0.3, 0.5, 0.7]
         self.selected_density = 0
