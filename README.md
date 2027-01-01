@@ -28,6 +28,7 @@ By adjusting parameters in real time, users can explore emergent dynamics, criti
 - Live sliders for tree growth, lightning, fire spread and simulation speed
 - Share of trees and burning tiles
 - Four forest sizes (1,000 to 10,000 tiles) and a choice of starting tree density
+- Zoom with the mouse wheel and drag to move around the forest
 - Pause, slider reset and a resizable window
 
 ## Technologies Used
@@ -87,7 +88,8 @@ Once the project is running:
 1. Choose the forest size and how many trees it starts with, then press **Start forest** (or Enter).
 2. Drag the sliders at the bottom; hover one to see what it does.
 3. Press **Pause** (or Space) to freeze the forest, **Reset** to restore the sliders, **Menu** to start over.
-4. Observe how small changes in probabilities affect global ecosystem dynamics.
+4. Zoom with the mouse wheel or the **−** / **+** buttons, drag the forest to move, press **0** to see all of it.
+5. Observe how small changes in probabilities affect global ecosystem dynamics.
 
 This project can be used for:
 

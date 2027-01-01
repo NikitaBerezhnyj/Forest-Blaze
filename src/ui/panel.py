@@ -1,12 +1,15 @@
 import pygame
 
-from config import BOTTOM_BAR_HEIGHT, TOP_BAR_HEIGHT
+from rendering.sprites import sprites
 from simulation.grid import FIRE, TREE
 from ui.slider import Slider
-from ui.theme import FLAME, FLAME_TEXT, INK, PARCHMENT, PINE, button, text
-from rendering.sprites import sprites
+from ui.theme import FLAME, FLAME_TEXT, PARCHMENT, PINE, button, text
 
-MARGIN = 28
+EDGE = 12
+DOCK_HEIGHT = 94
+DOCK_MAX_WIDTH = 1020
+DOCK_PADDING = 24
+BUTTON_GAP = 8
 
 SLIDERS = (
     ("p_grow", "Tree growth", 0.0, 0.01, "Chance that an empty tile sprouts a tree each step", lambda v: f"{v:.2%}"),
@@ -14,9 +17,19 @@ SLIDERS = (
     ("p_spread", "Fire spread", 0.0, 1.0, "Chance that fire jumps to a neighbouring tree", lambda v: f"{v:.0%}"),
     ("sim_speed", "Speed", 1, 120, "Simulation steps per second", lambda v: f"{v:.0f} steps/s"),
 )
+BUTTONS = (("zoom_out", 48), ("zoom_in", 48), ("pause", 110), ("reset", 90), ("menu", 90))
+
+
+def _card(surface, rect):
+    card = pygame.Surface(rect.size, pygame.SRCALPHA)
+    pygame.draw.rect(card, (*PARCHMENT, 240), card.get_rect(), border_radius=14)
+    surface.blit(card, rect)
 
 
 class UIPanel:
+    top_cover = EDGE + 52
+    bottom_cover = EDGE + DOCK_HEIGHT
+
     def __init__(self, params):
         self.defaults = dict(params)
         self.sliders = [
@@ -27,16 +40,23 @@ class UIPanel:
         self.exit_requested = False
 
     def resize(self, width, height):
-        self.top = pygame.Rect(0, 0, width, TOP_BAR_HEIGHT)
-        self.bottom = pygame.Rect(0, height - BOTTOM_BAR_HEIGHT, width, BOTTOM_BAR_HEIGHT)
+        dock_width = min(DOCK_MAX_WIDTH, width - EDGE * 2)
+        self.dock = pygame.Rect((width - dock_width) // 2, height - self.bottom_cover, dock_width, DOCK_HEIGHT)
+        self.stats = pygame.Rect(EDGE, EDGE, 390, 52)
 
-        slider_width = (width - MARGIN * (len(self.sliders) + 1)) // len(self.sliders)
+        slider_width = (dock_width - DOCK_PADDING * (len(self.sliders) + 1)) // len(self.sliders)
         for i, slider in enumerate(self.sliders):
-            slider.rect.update(MARGIN + i * (slider_width + MARGIN), self.bottom.y + 68, slider_width, 8)
+            x = self.dock.x + DOCK_PADDING + i * (slider_width + DOCK_PADDING)
+            slider.rect.update(x, self.dock.y + 62, slider_width, 8)
 
-        self.menu_btn = pygame.Rect(width - MARGIN - 96, 14, 96, 44)
-        self.reset_btn = pygame.Rect(self.menu_btn.x - 12 - 96, 14, 96, 44)
-        self.pause_btn = pygame.Rect(self.reset_btn.x - 12 - 116, 14, 116, 44)
+        self.buttons = {}
+        right = width - EDGE
+        for name, button_width in reversed(BUTTONS):
+            self.buttons[name] = pygame.Rect(right - button_width, EDGE, button_width, 48)
+            right -= button_width + BUTTON_GAP
+
+    def covers(self, pos):
+        return any(rect.collidepoint(pos) for rect in (self.dock, self.stats, *self.buttons.values()))
 
     def handle_event(self, event):
         for slider in self.sliders:
@@ -46,20 +66,36 @@ class UIPanel:
             self.paused = not self.paused
 
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
-            if self.pause_btn.collidepoint(event.pos):
+            if self.buttons["pause"].collidepoint(event.pos):
                 self.paused = not self.paused
-            elif self.reset_btn.collidepoint(event.pos):
+            elif self.buttons["reset"].collidepoint(event.pos):
                 for slider in self.sliders:
                     slider.value = self.defaults[slider.key]
-            elif self.menu_btn.collidepoint(event.pos):
+            elif self.buttons["menu"].collidepoint(event.pos):
                 self.exit_requested = True
 
     def draw(self, surface, grid):
-        surface.fill(PARCHMENT, self.top)
-        surface.fill(PARCHMENT, self.bottom)
-        middle = self.top.centery
+        self._draw_stats(surface, grid)
 
-        x = text(surface, "Forest Blaze", 36, INK, "ExtraBold", midleft=(MARGIN, middle)).right + 28
+        button(surface, self.buttons["zoom_out"], "\u2212", fill=PARCHMENT, size=30)
+        button(surface, self.buttons["zoom_in"], "+", fill=PARCHMENT, size=30)
+        if self.paused:
+            button(surface, self.buttons["pause"], "Resume", fill=FLAME)
+        else:
+            button(surface, self.buttons["pause"], "Pause", fill=PARCHMENT)
+        button(surface, self.buttons["reset"], "Reset", fill=PARCHMENT)
+        button(surface, self.buttons["menu"], "Menu", fill=PARCHMENT)
+
+        _card(surface, self.dock)
+        for slider in self.sliders:
+            slider.draw(surface)
+        for slider in self.sliders:
+            if slider.hovered and not slider.dragging:
+                slider.draw_hint(surface, self.dock.y - 8)
+
+    def _draw_stats(self, surface, grid):
+        _card(surface, self.stats)
+        x, middle = self.stats.x + 14, self.stats.centery
         total = grid.cols * grid.rows
         art = sprites(28)
         for image, label, state, color in (
@@ -68,20 +104,7 @@ class UIPanel:
         ):
             surface.blit(image, image.get_rect(midleft=(x, middle)))
             share = grid.count(state) / total
-            x = text(surface, f"{label} {share:.1%}", 26, color, "Bold", midleft=(x + 36, middle)).right + 24
-
-        if self.paused:
-            button(surface, self.pause_btn, "Resume", fill=FLAME)
-        else:
-            button(surface, self.pause_btn, "Pause")
-        button(surface, self.reset_btn, "Reset")
-        button(surface, self.menu_btn, "Menu")
-
-        for slider in self.sliders:
-            slider.draw(surface)
-        for slider in self.sliders:
-            if slider.hovered and not slider.dragging:
-                slider.draw_hint(surface, self.bottom.y - 8)
+            x = text(surface, f"{label} {share:.1%}", 24, color, "Bold", midleft=(x + 36, middle)).right + 22
 
     def get_params(self):
         return {slider.key: slider.value for slider in self.sliders}

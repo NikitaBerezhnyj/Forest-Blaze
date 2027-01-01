@@ -1,5 +1,6 @@
 import pygame
 
+from rendering.camera import fit
 from rendering.renderer import draw_forest
 from rendering.sprites import sprites
 from simulation.grid import Grid
@@ -44,7 +45,7 @@ class WelcomeScreen:
         return False
 
     def draw(self, surface):
-        draw_forest(surface, self.backdrop, self.window)
+        draw_forest(surface, self.backdrop, *fit(self.backdrop, self.window))
         pygame.draw.rect(surface, PARCHMENT, self.card, border_radius=20)
 
         center, top, left = self.card.centerx, self.card.y, self.card.x + 48

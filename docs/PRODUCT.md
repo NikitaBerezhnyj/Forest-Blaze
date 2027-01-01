@@ -22,6 +22,7 @@ Let a person watch a forest regulate itself: trees grow, lightning strikes, fire
 - Forest sizes of about 1,000, 2,500, 5,000 and 10,000 tiles; initial tree density 0, 30, 50, 70%.
 - Live controls: tree growth, lightning chance, fire spread, simulation speed, pause, reset, exit to menu.
 - Share of trees and of burning tiles.
+- Zoom into the forest and drag to move around it.
 - Resizable window, minimum 1000×720.
 - Python 3.11–3.13, pygame 2.6.1. Interface language: English.
 
