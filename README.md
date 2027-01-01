@@ -27,7 +27,7 @@ By adjusting parameters in real time, users can explore emergent dynamics, criti
 - A tile map where trees, flames and burnt stumps are drawn shapes
 - Live sliders for tree growth, lightning, fire spread and simulation speed
 - Share of trees and burning tiles
-- Four forest sizes (2,500 to 40,000 tiles) and a choice of starting tree density
+- Four forest sizes (1,000 to 10,000 tiles) and a choice of starting tree density
 - Pause, slider reset and a resizable window
 
 ## Technologies Used

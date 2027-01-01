@@ -3,16 +3,16 @@ import pygame
 from rendering.renderer import draw_forest
 from rendering.sprites import sprites
 from simulation.grid import Grid
-from ui.theme import FLAME, INK, INK_SOFT, PARCHMENT, PINE, button, text
+from ui.theme import FLAME, INK, INK_SOFT, PARCHMENT, PINE, button, font, text
 
-SIZES = (("Small", 2500), ("Medium", 10000), ("Large", 22500), ("Huge", 40000))
+SIZES = (("Small", 1000), ("Medium", 2500), ("Large", 5000), ("Huge", 10000))
 DENSITIES = (0, 0.3, 0.5, 0.7)
 BACKDROP_TILE = 32
 
 
 class WelcomeScreen:
     def __init__(self, width, height):
-        self.selected_size = 0
+        self.selected_size = 1
         self.selected_density = 2
         self.resize(width, height)
 
@@ -53,8 +53,10 @@ class WelcomeScreen:
         text(surface, "Watch the forest keep itself in balance.", 24, INK_SOFT, midtop=(center, top + 138))
 
         art = sprites(36)
-        x = center - 206
-        for image, label in ((art["tree"][1], "Tree"), (art["fire"][0], "Fire"), (art["stump"], "Burnt stump")):
+        legend = ((art["tree"][1], "Tree"), (art["fire"][0], "Fire"), (art["stump"], "Burnt stump"))
+        legend_width = sum(46 + font(24, "Bold").size(label)[0] for _, label in legend) + 56 * (len(legend) - 1)
+        x = center - legend_width // 2
+        for image, label in legend:
             surface.blit(image, (x, top + 184))
             x = text(surface, label, 24, INK, "Bold", midleft=(x + 46, top + 202)).right + 56
 

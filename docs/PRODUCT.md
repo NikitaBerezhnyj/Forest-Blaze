@@ -19,9 +19,9 @@ Let a person watch a forest regulate itself: trees grow, lightning strikes, fire
 ## Capabilities and Constraints
 
 - Stochastic cellular automaton with three states: empty, tree, fire.
-- Grid sizes 50, 100, 150, 200; initial tree density 0, 30, 50, 70%.
+- Forest sizes of about 1,000, 2,500, 5,000 and 10,000 tiles; initial tree density 0, 30, 50, 70%.
 - Live controls: tree growth, lightning chance, fire spread, simulation speed, pause, reset, exit to menu.
-- Counts of trees, fires and empty cells.
+- Share of trees and of burning tiles.
 - Resizable window, minimum 1000×720.
 - Python 3.11–3.13, pygame 2.6.1. Interface language: English.
 

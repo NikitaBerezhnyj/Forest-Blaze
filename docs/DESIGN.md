@@ -57,7 +57,7 @@ Alegreya Sans (SIL OFL, bundled in `src/assets/fonts`) in Regular, Bold and Extr
 
 ## Layout
 
-Top bar 72px: name, tree and burning share, Pause, Reset, Menu. Bottom bar 112px: four equal sliders. The forest takes the rest, with square tiles of a whole pixel size. Its column and row count follows the window shape at start; resizing later only rescales tiles. Below 6px a tile is a flat block. The setup screen is one 640×600 card over a decorative forest. Minimum window 1000×720.
+Top bar 72px: name, tree and burning share, Pause, Reset, Menu. Bottom bar 112px: four equal sliders. The forest takes the rest, with square tiles of a whole pixel size. Its column and row count follows the window shape at start; resizing later only rescales tiles. Forest sizes are capped at 10,000 tiles so that tiles stay at least 7px at the minimum window; below 6px, reachable only by shrinking the window mid-run, a tile is a flat block. The setup screen is one 640×600 card over a decorative forest. Minimum window 1000×720.
 
 ## Elevation & Depth
 
