@@ -24,7 +24,7 @@ def main():
 
     running = True
     while running:
-        clock.tick(simulation.speed() if simulation else FPS)
+        seconds = clock.tick(FPS) / 1000
 
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -48,7 +48,7 @@ def main():
 
         window.fill(BG_DARKEST)
         if simulation:
-            simulation.update()
+            simulation.update(seconds)
             simulation.draw(window)
         else:
             welcome.draw(window)

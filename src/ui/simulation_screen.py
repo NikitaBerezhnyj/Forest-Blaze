@@ -1,4 +1,4 @@
-from config import FPS, P_GROW, P_LIGHTNING, P_SPREAD, UI_PANEL_MAX_WIDTH, UI_PANEL_MIN_WIDTH, UI_PANEL_RATIO
+from config import FPS, MAX_STEPS_PER_FRAME, P_GROW, P_LIGHTNING, P_SPREAD, UI_PANEL_MAX_WIDTH, UI_PANEL_MIN_WIDTH, UI_PANEL_RATIO
 from rendering.renderer import Renderer
 from simulation.grid import Grid
 from simulation.rules import Simulation
@@ -17,6 +17,7 @@ class SimulationScreen:
         self.simulation = Simulation(self.grid, params)
         self.renderer = Renderer(self.grid)
         self.panel = UIPanel(params)
+        self.pending_steps = 0.0
         self.resize(width, height)
 
     def resize(self, width, height):
@@ -32,12 +33,17 @@ class SimulationScreen:
     def wants_exit(self):
         return self.panel.exit_requested
 
-    def speed(self):
-        return self.panel.get_params()["sim_speed"]
+    def update(self, seconds):
+        if self.panel.paused:
+            return
 
-    def update(self):
-        if not self.panel.paused:
-            self.simulation.params.update(self.panel.get_params())
+        params = self.panel.get_params()
+        self.simulation.params.update(params)
+        self.pending_steps += seconds * params["sim_speed"]
+        steps = int(self.pending_steps)
+        self.pending_steps -= steps
+        # Dropping the backlog keeps the UI responsive when a large grid cannot keep up.
+        for _ in range(min(steps, MAX_STEPS_PER_FRAME)):
             self.simulation.step()
 
     def draw(self, surface):
