@@ -3,18 +3,21 @@ from config import *
 
 class WelcomeScreen:
     def __init__(self, screen_width, screen_height):
+        self.grid_options = [50, 100, 150, 200]
+        self.selected_grid = 1
+        
+        self.density_options = [0, 0.3, 0.5, 0.7]
+        self.selected_density = 0
+        
+        self.resize(screen_width, screen_height)
+    
+    def resize(self, screen_width, screen_height):
         self.screen_width = screen_width
         self.screen_height = screen_height
         
         self.font_title = pygame.font.SysFont(None, max(FONT_SIZE_H1, min(FONT_SIZE_H1 + 12, screen_height // 10)))
         self.font_subtitle = pygame.font.SysFont(None, max(FONT_SIZE_H2, min(FONT_SIZE_H2 + 4, screen_height // 22)))
         self.font_text = pygame.font.SysFont(None, max(FONT_SIZE_SMALL, min(FONT_SIZE_BODY, screen_height // 30)))
-        
-        self.grid_options = [50, 100, 150, 200]
-        self.selected_grid = 1
-        
-        self.density_options = [0, 0.3, 0.5, 0.7]
-        self.selected_density = 0
         
         self._create_layout()
         

@@ -1,30 +1,22 @@
 import pygame
 from config import *
+from simulation.grid import EMPTY, FIRE, TREE
 
 class Stats:
-    def __init__(self, x, y, width, height):
-        self.rect = pygame.Rect(x, y, width, height)
+    def __init__(self):
+        self.position = (0, 0)
         self.font_stat = pygame.font.SysFont(None, FONT_SIZE_BODY)
         self.line_spacing = 4 
 
     def draw(self, surface, grid):
-        trees = 0
-        fires = 0
-        empty = 0
-        
-        for row in grid.cells:
-            for cell in row:
-                if cell == 0:
-                    empty += 1
-                elif cell == 1:
-                    trees += 1
-                elif cell == 2:
-                    fires += 1
+        trees = sum(row.count(TREE) for row in grid.cells)
+        fires = sum(row.count(FIRE) for row in grid.cells)
+        empty = sum(row.count(EMPTY) for row in grid.cells)
         
         total = grid.size * grid.size
         
-        y_offset = self.rect.y + SPACE_MD
-        x_offset = self.rect.x
+        y_offset = self.position[1] + SPACE_MD
+        x_offset = self.position[0]
         
         line_height = self.font_stat.get_height() + self.line_spacing
         

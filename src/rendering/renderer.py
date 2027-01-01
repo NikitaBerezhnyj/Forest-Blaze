@@ -1,23 +1,23 @@
 import pygame
 
+from config import SIM_EMPTY, SIM_FIRE, SIM_PADDING, SIM_TREE
+from simulation.grid import EMPTY, FIRE, TREE
+
+COLORS = {EMPTY: SIM_EMPTY, TREE: SIM_TREE, FIRE: SIM_FIRE}
+
+
 class Renderer:
-    def __init__(self, screen, grid, cell_size, colors, offset_x=0, offset_y=0):
-        self.screen = screen
+    def __init__(self, grid):
         self.grid = grid
-        self.cell_size = cell_size
-        self.colors = colors
-        self.offset_x = offset_x
-        self.offset_y = offset_y
-    
-    def draw(self):
-        for x in range(self.grid.size):
-            for y in range(self.grid.size):
-                state = self.grid.cells[x][y]
-                color = self.colors[state]
-                rect = pygame.Rect(
-                    self.offset_x + x * self.cell_size,
-                    self.offset_y + y * self.cell_size,
-                    self.cell_size,
-                    self.cell_size
-                )
-                pygame.draw.rect(self.screen, color, rect)
+
+    def draw(self, surface, area_width, area_height):
+        size = self.grid.size
+        available = min(area_width, area_height) - SIM_PADDING * 2
+        cell_size = max(1, available // size)
+        offset_x = (area_width - cell_size * size) // 2
+        offset_y = (area_height - cell_size * size) // 2
+
+        for x in range(size):
+            for y in range(size):
+                rect = (offset_x + x * cell_size, offset_y + y * cell_size, cell_size, cell_size)
+                pygame.draw.rect(surface, COLORS[self.grid.cells[x][y]], rect)
