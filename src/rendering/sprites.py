@@ -2,7 +2,7 @@ from functools import lru_cache
 
 import pygame
 
-from ui.theme import CHAR, FIRE_GLOW, FLAME, FLAME_CORE, PINE, PINE_DARK, PINE_LIGHT, SCORCH, TRUNK
+from ui.theme import CHAR, FLAME, FLAME_CORE, PINE, PINE_DARK, PINE_LIGHT, SCORCH, TRUNK
 
 CANVAS = 64
 SHAPES_FROM_PX = 6
@@ -20,13 +20,6 @@ def _tree(color):
     return sprite
 
 
-def _on_ground(color, shape):
-    tile = _canvas()
-    pygame.draw.rect(tile, color, (0, 0, CANVAS, CANVAS), border_radius=14)
-    tile.blit(shape, (0, 0))
-    return tile
-
-
 def _flame(lean):
     sprite = _canvas()
     outer = [(32 + lean, 0), (46, 20), (56, 12), (60, 40), (50, 60), (32, 64), (14, 60), (4, 40), (12, 20), (22, 28)]
@@ -36,10 +29,11 @@ def _flame(lean):
     return sprite
 
 
-def _stump():
+def _burnt_tree():
     sprite = _canvas()
-    pygame.draw.polygon(sprite, CHAR, [(22, 60), (24, 30), (30, 38), (36, 24), (42, 34), (42, 60)])
-    pygame.draw.line(sprite, CHAR, (12, 60), (52, 60), 8)
+    pygame.draw.polygon(sprite, CHAR, [(26, 63), (29, 14), (33, 4), (36, 20), (39, 63)])
+    for start, end in (((31, 44), (10, 30)), ((33, 34), (52, 18)), ((31, 24), (18, 10)), ((35, 50), (54, 40))):
+        pygame.draw.line(sprite, CHAR, start, end, 7)
     return sprite
 
 
@@ -51,13 +45,13 @@ def sprites(size):
             surface.fill(color)
             return surface
 
-        return {"tree": [block(PINE_DARK)], "fire": [block(FLAME)], "stump": block(SCORCH)}
+        return {"tree": [block(PINE_DARK)], "fire": [block(FLAME)], "burnt": block(SCORCH)}
 
     def fit(sprite):
         return pygame.transform.smoothscale(sprite, (size, size))
 
     return {
         "tree": [fit(_tree(color)) for color in (PINE_DARK, PINE, PINE_LIGHT)],
-        "fire": [fit(_on_ground(FIRE_GLOW, _flame(lean))) for lean in (-8, 8)],
-        "stump": fit(_on_ground(SCORCH, _stump())),
+        "fire": [fit(_flame(lean)) for lean in (-8, 8)],
+        "burnt": fit(_burnt_tree()),
     }

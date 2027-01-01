@@ -10,7 +10,7 @@ FLICKER_MS = 140
 def draw_forest(surface, grid, size, left, top):
     surface.fill(MEADOW)
     art = sprites(size)
-    trees, flames, stump = art["tree"], art["fire"], art["stump"]
+    trees, flames, burnt = art["tree"], art["fire"], art["burnt"]
     frame = pygame.time.get_ticks() // FLICKER_MS
     width, height = surface.get_size()
     columns = range(max(0, -left // size), min(grid.cols, (width - left) // size + 1))
@@ -26,7 +26,7 @@ def draw_forest(surface, grid, size, left, top):
             elif state != EMPTY:
                 image = flames[(frame + x + y) % len(flames)]
             elif (x, y) in grid.burnt_at:
-                image = stump
+                image = burnt
             else:
                 continue
             blits.append((image, (left + x * size, top + y * size)))

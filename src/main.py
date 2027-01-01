@@ -59,6 +59,7 @@ def main():
             simulation.update(seconds)
             simulation.draw(window)
         else:
+            welcome.update(seconds)
             welcome.draw(window)
         pygame.display.flip()
 

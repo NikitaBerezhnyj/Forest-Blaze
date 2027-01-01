@@ -7,9 +7,8 @@ colors:
   pine: "#2c5a2d"
   pine-light: "#467a3a"
   trunk: "#4a3422"
-  flame: "#ff7a1a"
+  flame: "#f56214"
   flame-core: "#ffd64d"
-  fire-glow: "#ffe278"
   flame-text: "#a83e06"
   scorch: "#806c4e"
   char: "#2a2420"
@@ -46,8 +45,8 @@ Source of truth: `src/ui/theme.py` (colours, type, button) and `src/rendering/sp
 
 - **Meadow** is empty ground, light enough that trees stand out from it.
 - **Pines** (three shades) are trees; the variation keeps a dense forest from looking like a pattern.
-- **Flame, core and glow** are fire. Orange outside the forest means "act": Start forest, Resume.
-- **Scorch and char** mark where fire has just passed.
+- **Flame and core** are fire. Orange outside the forest means "act": Start forest, Resume.
+- **Char** is the burnt tree left where fire has just passed; **scorch** stands in for it when tiles are too small for shapes.
 - **Parchment and ink** are the interface.
 
 **The Shape Rule.** Every forest state differs in shape as well as colour.
@@ -60,7 +59,7 @@ Alegreya Sans (SIL OFL, bundled in `src/assets/fonts`) in Regular, Bold and Extr
 
 The forest is the whole window; the interface floats over it. Top left: a small card with the tree and burning share. Top right: zoom out, zoom in, Pause, Reset, Menu. Bottom centre: a card with four equal sliders, at most 1020px wide. Cards are parchment at 94% opacity with 14px corners.
 
-Square tiles of a whole pixel size. At zoom 1 the whole forest fits the window; zoom goes up to 64px tiles, and dragging moves the map, including out from under the cards. The column and row count follows the window shape at start. Forest sizes are capped at 10,000 tiles so that tree shapes stay visible; below 6px, reachable only by shrinking the window mid-run, a tile is a flat block. The setup screen is one 640×600 card over a decorative forest. Minimum window 1000×720.
+Square tiles of a whole pixel size. At zoom 1 the whole forest fits the window; zoom goes up to 64px tiles, and dragging moves the map, including out from under the cards. The column and row count follows the window shape at start. Forest sizes are capped at 10,000 tiles so that tree shapes stay visible; below 6px, reachable only by shrinking the window mid-run, a tile is a flat block. The setup screen is a title card and a setup card, both 760px wide, centred with equal outer margins over a forest that burns and regrows. Minimum window 1000×720.
 
 ## Elevation & Depth
 
@@ -68,7 +67,7 @@ Flat. Cards separate from the forest by value alone; no shadows.
 
 ## Shapes
 
-Conifers are two stacked triangles on a trunk. Fire is a jagged flame on a rounded glow tile, alternating two frames every 140ms. A stump stands on a scorched tile for 30 steps. Controls have 8px corners.
+Conifers are two stacked triangles on a trunk. Fire is a jagged flame alternating two frames every 140ms. A burnt tree, a bare charred trunk with broken branches, stands for 30 steps. No tile has a background: each symbol sits straight on the meadow. Controls have 8px corners.
 
 ## Components
 
