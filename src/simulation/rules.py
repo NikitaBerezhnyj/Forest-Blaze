@@ -24,14 +24,11 @@ class Simulation:
                     if random.random() < self.params["p_grow"]:
                         new_cells[x][y] = TREE
 
-                elif state == TREE:
-                    for nx, ny in self.grid.neighbors(x, y):
-                        if self.grid.cells[nx][ny] == FIRE:
-                            if random.random() < self.params["p_spread"]:
-                                new_cells[x][y] = FIRE
-                                break 
-
                 elif state == FIRE:
                     new_cells[x][y] = EMPTY
+                    for nx, ny in self.grid.neighbors(x, y):
+                        if self.grid.cells[nx][ny] == TREE:
+                            if random.random() < self.params["p_spread"]:
+                                new_cells[nx][ny] = FIRE
 
         self.grid.cells = new_cells
