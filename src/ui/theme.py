@@ -1,5 +1,5 @@
 import sys
-from functools import lru_cache
+from functools import cache
 from pathlib import Path
 
 import pygame
@@ -39,7 +39,7 @@ def px(value):
     return round(value * _scale)
 
 
-@lru_cache(maxsize=None)
+@cache
 def _load_font(size, weight):
     return pygame.font.Font(str(FONT_DIR / f"AlegreyaSans-{weight}.ttf"), size)
 
@@ -48,7 +48,7 @@ def font(size, weight="Regular"):
     return _load_font(px(size), weight)
 
 
-@lru_cache(maxsize=None)
+@cache
 def app_icon(size, radius=0):
     icon = pygame.transform.smoothscale(pygame.image.load(str(ICON_PATH)), (size, size))
     if radius:

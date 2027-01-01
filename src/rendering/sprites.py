@@ -40,6 +40,7 @@ def _burnt_tree():
 @lru_cache(maxsize=16)
 def sprites(size):
     if size < SHAPES_FROM_PX:
+
         def block(color):
             surface = pygame.Surface((size, size))
             surface.fill(color)

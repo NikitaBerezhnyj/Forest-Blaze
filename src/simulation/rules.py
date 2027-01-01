@@ -1,6 +1,7 @@
 import random
 
 from config import STUMP_STEPS
+
 from .grid import EMPTY, FIRE, TREE
 
 

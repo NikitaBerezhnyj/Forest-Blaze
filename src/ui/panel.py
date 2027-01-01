@@ -39,7 +39,9 @@ class UIPanel:
 
     def resize(self, width, height):
         dock_width = min(px(DOCK_MAX_WIDTH), width - px(EDGE) * 2)
-        self.dock = pygame.Rect((width - dock_width) // 2, height - px(EDGE) - px(DOCK_HEIGHT), dock_width, px(DOCK_HEIGHT))
+        self.dock = pygame.Rect(
+            (width - dock_width) // 2, height - px(EDGE) - px(DOCK_HEIGHT), dock_width, px(DOCK_HEIGHT)
+        )
         self.stats = pygame.Rect(px(EDGE), px(EDGE), px(390), px(52))
 
         slider_width = (dock_width - px(DOCK_PADDING) * (len(self.sliders) + 1)) // len(self.sliders)
