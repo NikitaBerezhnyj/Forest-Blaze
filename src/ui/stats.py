@@ -1,5 +1,12 @@
 import pygame
-from config import *
+from config import (
+    FONT_SIZE_BODY,
+    SIM_FIRE,
+    SIM_TREE,
+    SPACE_MD,
+    TEXT_PRIMARY,
+    TEXT_SECONDARY,
+)
 from simulation.grid import EMPTY, FIRE, TREE
 
 class Stats:
@@ -21,12 +28,12 @@ class Stats:
         line_height = self.font_stat.get_height() + self.line_spacing
         
         tree_text = self.font_stat.render(
-            f"Trees: {trees} ({trees/total*100:.1f}%)", True, COLOR_TREE
+            f"Trees: {trees} ({trees/total*100:.1f}%)", True, SIM_TREE
         )
         surface.blit(tree_text, (x_offset, y_offset))
         
         fire_text = self.font_stat.render(
-            f"Fires: {fires} ({fires/total*100:.1f}%)", True, COLOR_FIRE
+            f"Fires: {fires} ({fires/total*100:.1f}%)", True, SIM_FIRE
         )
         surface.blit(fire_text, (x_offset, y_offset + line_height))
         

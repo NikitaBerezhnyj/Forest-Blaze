@@ -1,5 +1,25 @@
 import pygame
-from config import *
+from config import (
+    ACCENT_BORDER,
+    ACCENT_HOVER,
+    BG_BUTTON,
+    BG_DARKEST,
+    BORDER_MEDIUM,
+    BUTTON_HEIGHT,
+    BUTTON_WIDTH_STANDARD,
+    COLOR_ACCENT,
+    FONT_SIZE_BODY,
+    FONT_SIZE_H1,
+    FONT_SIZE_H2,
+    FONT_SIZE_SMALL,
+    RADIUS_LG,
+    RADIUS_MD,
+    SPACE_LG,
+    SPACE_MD,
+    SPACE_XL,
+    TEXT_PRIMARY,
+    TEXT_SECONDARY,
+)
 
 class WelcomeScreen:
     def __init__(self, screen_width, screen_height):
