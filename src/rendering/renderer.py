@@ -1,23 +1,31 @@
 import pygame
 
-from config import SIM_EMPTY, SIM_FIRE, SIM_PADDING, SIM_TREE
-from simulation.grid import EMPTY, FIRE, TREE
+from rendering.sprites import sprites
+from simulation.grid import EMPTY, TREE
+from ui.theme import MEADOW
 
-COLORS = {EMPTY: SIM_EMPTY, TREE: SIM_TREE, FIRE: SIM_FIRE}
+FLICKER_MS = 140
 
 
-class Renderer:
-    def __init__(self, grid):
-        self.grid = grid
+def draw_forest(surface, grid, area):
+    surface.fill(MEADOW, area)
+    size = max(1, min(area.width // grid.cols, area.height // grid.rows))
+    left = area.x + (area.width - size * grid.cols) // 2
+    top = area.y + (area.height - size * grid.rows) // 2
+    art = sprites(size)
+    trees, flames, stump = art["tree"], art["fire"], art["stump"]
+    frame = pygame.time.get_ticks() // FLICKER_MS
 
-    def draw(self, surface, area_width, area_height):
-        size = self.grid.size
-        available = min(area_width, area_height) - SIM_PADDING * 2
-        cell_size = max(1, available // size)
-        offset_x = (area_width - cell_size * size) // 2
-        offset_y = (area_height - cell_size * size) // 2
-
-        for x in range(size):
-            for y in range(size):
-                rect = (offset_x + x * cell_size, offset_y + y * cell_size, cell_size, cell_size)
-                pygame.draw.rect(surface, COLORS[self.grid.cells[x][y]], rect)
+    blits = []
+    for x, column in enumerate(grid.cells):
+        for y, state in enumerate(column):
+            if state == TREE:
+                image = trees[(x * 7 + y * 13) % len(trees)]
+            elif state != EMPTY:
+                image = flames[(frame + x + y) % len(flames)]
+            elif (x, y) in grid.burnt_at:
+                image = stump
+            else:
+                continue
+            blits.append((image, (left + x * size, top + y * size)))
+    surface.blits(blits, False)

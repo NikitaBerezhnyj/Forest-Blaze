@@ -1,31 +1,44 @@
-from config import FPS, MAX_STEPS_PER_FRAME, P_GROW, P_LIGHTNING, P_SPREAD, UI_PANEL_MAX_WIDTH, UI_PANEL_MIN_WIDTH, UI_PANEL_RATIO
-from rendering.renderer import Renderer
+import pygame
+
+from config import (
+    BOTTOM_BAR_HEIGHT,
+    MAX_STEPS_PER_FRAME,
+    P_GROW,
+    P_LIGHTNING,
+    P_SPREAD,
+    SIM_SPEED,
+    TOP_BAR_HEIGHT,
+)
+from rendering.renderer import draw_forest
 from simulation.grid import Grid
 from simulation.rules import Simulation
 from ui.panel import UIPanel
+from ui.theme import CHAR, PARCHMENT, text
+
+
+def map_area(width, height):
+    return pygame.Rect(0, TOP_BAR_HEIGHT, width, height - TOP_BAR_HEIGHT - BOTTOM_BAR_HEIGHT)
 
 
 class SimulationScreen:
-    def __init__(self, width, height, grid_size, tree_density):
+    def __init__(self, width, height, tile_budget, tree_density):
         params = {
             "p_grow": P_GROW,
             "p_lightning": P_LIGHTNING,
             "p_spread": P_SPREAD,
-            "sim_speed": FPS,
+            "sim_speed": SIM_SPEED,
         }
-        self.grid = Grid(grid_size, tree_density)
+        area = map_area(width, height)
+        cols = round((tile_budget * area.width / area.height) ** 0.5)
+        self.grid = Grid(cols, round(tile_budget / cols), tree_density)
         self.simulation = Simulation(self.grid, params)
-        self.renderer = Renderer(self.grid)
         self.panel = UIPanel(params)
         self.pending_steps = 0.0
         self.resize(width, height)
 
     def resize(self, width, height):
-        panel_width = int(width * UI_PANEL_RATIO)
-        panel_width = max(UI_PANEL_MIN_WIDTH, min(UI_PANEL_MAX_WIDTH, panel_width))
-        self.area_width = width - panel_width
-        self.area_height = height
-        self.panel.resize(self.area_width, panel_width, height)
+        self.area = map_area(width, height)
+        self.panel.resize(width, height)
 
     def handle_event(self, event):
         self.panel.handle_event(event)
@@ -47,5 +60,10 @@ class SimulationScreen:
             self.simulation.step()
 
     def draw(self, surface):
-        self.renderer.draw(surface, self.area_width, self.area_height)
+        draw_forest(surface, self.grid, self.area)
+        if self.panel.paused:
+            badge = pygame.Rect(0, 0, 130, 44)
+            badge.midtop = (self.area.centerx, self.area.y + 16)
+            pygame.draw.rect(surface, CHAR, badge, border_radius=22)
+            text(surface, "Paused", 24, PARCHMENT, "Bold", center=badge.center)
         self.panel.draw(surface, self.grid)

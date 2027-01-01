@@ -1,7 +1,6 @@
 import pygame
 
 from config import (
-    BG_DARKEST,
     DEFAULT_WINDOW_HEIGHT,
     DEFAULT_WINDOW_WIDTH,
     FPS,
@@ -46,7 +45,6 @@ def main():
         if simulation and simulation.wants_exit():
             simulation = None
 
-        window.fill(BG_DARKEST)
         if simulation:
             simulation.update(seconds)
             simulation.draw(window)
