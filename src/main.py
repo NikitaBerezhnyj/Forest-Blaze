@@ -9,8 +9,9 @@ from config import (
     MIN_WINDOW_HEIGHT,
     MIN_WINDOW_WIDTH,
 )
+from ui.display import opt_out_of_os_scaling, scale_factor
 from ui.simulation_screen import SimulationScreen
-from ui.theme import app_icon
+from ui.theme import app_icon, px, set_scale
 from ui.welcome_screen import WelcomeScreen
 
 
@@ -21,10 +22,12 @@ def main():
 
         ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("NikitaBerezhnyj.ForestBlaze")
 
+    opt_out_of_os_scaling()
     pygame.init()
+    set_scale(scale_factor())
     pygame.display.set_icon(app_icon(256))
 
-    window = pygame.display.set_mode((DEFAULT_WINDOW_WIDTH, DEFAULT_WINDOW_HEIGHT), pygame.RESIZABLE)
+    window = pygame.display.set_mode((px(DEFAULT_WINDOW_WIDTH), px(DEFAULT_WINDOW_HEIGHT)), pygame.RESIZABLE)
     pygame.display.set_caption("Forest Blaze")
     clock = pygame.time.Clock()
 
@@ -40,7 +43,7 @@ def main():
                 running = False
 
             elif event.type == pygame.VIDEORESIZE:
-                size = (max(MIN_WINDOW_WIDTH, event.w), max(MIN_WINDOW_HEIGHT, event.h))
+                size = (max(px(MIN_WINDOW_WIDTH), event.w), max(px(MIN_WINDOW_HEIGHT), event.h))
                 window = pygame.display.set_mode(size, pygame.RESIZABLE)
                 welcome.resize(*size)
                 if simulation:

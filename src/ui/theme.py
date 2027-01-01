@@ -24,9 +24,25 @@ FONT_DIR = ASSET_DIR / "fonts"
 ICON_PATH = ASSET_DIR.parents[1] / "assets" / "icon" / "icon.png"
 
 
+_scale = 1.0
+
+
+def set_scale(scale):
+    global _scale
+    _scale = scale
+
+
+def px(value):
+    return round(value * _scale)
+
+
 @lru_cache(maxsize=None)
-def font(size, weight="Regular"):
+def _load_font(size, weight):
     return pygame.font.Font(str(FONT_DIR / f"AlegreyaSans-{weight}.ttf"), size)
+
+
+def font(size, weight="Regular"):
+    return _load_font(px(size), weight)
 
 
 @lru_cache(maxsize=None)
@@ -49,5 +65,5 @@ def text(surface, content, size, color, weight="Regular", **anchor):
 def button(surface, rect, label, fill=PARCHMENT_DARK, color=INK, size=22):
     if rect.collidepoint(pygame.mouse.get_pos()):
         fill = tuple(min(255, channel + 14) for channel in fill)
-    pygame.draw.rect(surface, fill, rect, border_radius=8)
+    pygame.draw.rect(surface, fill, rect, border_radius=px(8))
     text(surface, label, size, color, "Bold", center=rect.center)
