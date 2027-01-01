@@ -1,6 +1,8 @@
 # Forest Blaze
 
-<img src="src/assets/icon/icon.png" alt="" width="128">
+<p align="center">
+    <img src="assets/icon/icon.svg" alt="Forest Blaze icon" width="25%">
+</p>
 
 Forest Blaze is an interactive simulation of a self-regulating forest ecosystem based on a stochastic cellular automaton model.  
 It visualizes how local probabilistic rules can produce complex global behavior such as growth, spread, collapse, and regeneration.

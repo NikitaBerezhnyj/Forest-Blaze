@@ -75,7 +75,7 @@ Buttons lighten on hover. Sliders have a pine fill and a ring knob that grows on
 
 ## App icon
 
-One mark split by a seam, half pine and half flame, on a deep pine ground. Source: `src/assets/icon/icon.svg`; `icon.png` beside it is its 1024px render, used for the window, the taskbar, the setup card and the README.
+One mark split by a seam, half pine and half flame, on a deep pine ground. Source: `assets/icon/icon.svg`; `icon.png` beside it is its 1024px render, used for the window, the taskbar, the setup card and the README.
 
 ## Do's and Don'ts
 
