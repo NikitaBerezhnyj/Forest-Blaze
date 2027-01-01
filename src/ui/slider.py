@@ -1,6 +1,6 @@
 import pygame
 
-from ui.theme import CHAR, INK, INK_SOFT, PARCHMENT, PINE, TRACK, font, text
+from ui.theme import CHAR, INK, INK_SOFT, PARCHMENT, PINE, TRACK, font, px, text
 
 HIT_HEIGHT = 32
 KNOB_RADIUS = 11
@@ -8,7 +8,7 @@ KNOB_RADIUS = 11
 
 class Slider:
     def __init__(self, key, label, min_val, max_val, value, hint, format_value):
-        self.rect = pygame.Rect(0, 0, 0, 8)
+        self.rect = pygame.Rect(0, 0, 0, px(8))
         self.key = key
         self.label = label
         self.min = min_val
@@ -36,24 +36,24 @@ class Slider:
         self.value = self.min + ratio * (self.max - self.min)
 
     def _hit_rect(self):
-        return self.rect.inflate(KNOB_RADIUS * 2, HIT_HEIGHT - self.rect.height)
+        return self.rect.inflate(px(KNOB_RADIUS) * 2, px(HIT_HEIGHT) - self.rect.height)
 
     def draw(self, surface):
-        baseline = self.rect.y - 16
+        baseline = self.rect.y - px(16)
         text(surface, self.label, 22, INK, "Bold", bottomleft=(self.rect.x, baseline))
         text(surface, self.format_value(self.value), 22, INK_SOFT, bottomright=(self.rect.right, baseline))
 
         x = self.rect.x + round((self.value - self.min) / (self.max - self.min) * self.rect.width)
-        pygame.draw.rect(surface, TRACK, self.rect, border_radius=4)
-        pygame.draw.rect(surface, PINE, (self.rect.x, self.rect.y, x - self.rect.x, self.rect.height), border_radius=4)
-        radius = KNOB_RADIUS + 2 if self.hovered or self.dragging else KNOB_RADIUS
+        pygame.draw.rect(surface, TRACK, self.rect, border_radius=px(4))
+        pygame.draw.rect(surface, PINE, (self.rect.x, self.rect.y, x - self.rect.x, self.rect.height), border_radius=px(4))
+        radius = px(KNOB_RADIUS + 2 if self.hovered or self.dragging else KNOB_RADIUS)
         pygame.draw.circle(surface, PINE, (x, self.rect.centery), radius)
-        pygame.draw.circle(surface, PARCHMENT, (x, self.rect.centery), radius - 5)
+        pygame.draw.circle(surface, PARCHMENT, (x, self.rect.centery), radius - px(5))
 
     def draw_hint(self, surface, bottom):
         image = font(20).render(self.hint, True, PARCHMENT)
-        box = image.get_rect().inflate(24, 14)
+        box = image.get_rect().inflate(px(24), px(14))
         box.midbottom = (self.rect.centerx, bottom)
         box.clamp_ip(surface.get_rect())
-        pygame.draw.rect(surface, CHAR, box, border_radius=8)
+        pygame.draw.rect(surface, CHAR, box, border_radius=px(8))
         surface.blit(image, image.get_rect(center=box.center))

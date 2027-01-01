@@ -3,7 +3,7 @@ import pygame
 from rendering.sprites import sprites
 from simulation.grid import FIRE, TREE
 from ui.slider import Slider
-from ui.theme import FLAME, FLAME_TEXT, PARCHMENT, PINE, button, text
+from ui.theme import FLAME, FLAME_TEXT, PARCHMENT, PINE, button, px, text
 
 EDGE = 12
 DOCK_HEIGHT = 94
@@ -22,7 +22,7 @@ BUTTONS = (("zoom_out", 48), ("zoom_in", 48), ("pause", 110), ("reset", 90), ("m
 
 def _card(surface, rect):
     card = pygame.Surface(rect.size, pygame.SRCALPHA)
-    pygame.draw.rect(card, (*PARCHMENT, 240), card.get_rect(), border_radius=14)
+    pygame.draw.rect(card, (*PARCHMENT, 240), card.get_rect(), border_radius=px(14))
     surface.blit(card, rect)
 
 
@@ -38,21 +38,21 @@ class UIPanel:
         self.exit_requested = False
 
     def resize(self, width, height):
-        dock_width = min(DOCK_MAX_WIDTH, width - EDGE * 2)
-        self.dock = pygame.Rect((width - dock_width) // 2, height - EDGE - DOCK_HEIGHT, dock_width, DOCK_HEIGHT)
-        self.stats = pygame.Rect(EDGE, EDGE, 390, 52)
+        dock_width = min(px(DOCK_MAX_WIDTH), width - px(EDGE) * 2)
+        self.dock = pygame.Rect((width - dock_width) // 2, height - px(EDGE) - px(DOCK_HEIGHT), dock_width, px(DOCK_HEIGHT))
+        self.stats = pygame.Rect(px(EDGE), px(EDGE), px(390), px(52))
 
-        slider_width = (dock_width - DOCK_PADDING * (len(self.sliders) + 1)) // len(self.sliders)
+        slider_width = (dock_width - px(DOCK_PADDING) * (len(self.sliders) + 1)) // len(self.sliders)
         for i, slider in enumerate(self.sliders):
-            x = self.dock.x + DOCK_PADDING + i * (slider_width + DOCK_PADDING)
-            slider.rect.update(x, self.dock.y + 62, slider_width, 8)
+            x = self.dock.x + px(DOCK_PADDING) + i * (slider_width + px(DOCK_PADDING))
+            slider.rect.update(x, self.dock.y + px(62), slider_width, px(8))
 
         self.buttons = {}
-        right = width - EDGE
+        right = width - px(EDGE)
         for name, button_width in reversed(BUTTONS):
-            self.buttons[name] = pygame.Rect(right - button_width, EDGE, button_width, 48)
-            right -= button_width + BUTTON_GAP
-        self.show_btn = pygame.Rect(width - EDGE - 200, EDGE, 200, 48)
+            self.buttons[name] = pygame.Rect(right - px(button_width), px(EDGE), px(button_width), px(48))
+            right -= px(button_width) + px(BUTTON_GAP)
+        self.show_btn = pygame.Rect(width - px(EDGE) - px(200), px(EDGE), px(200), px(48))
 
     @property
     def top_cover(self):
@@ -60,7 +60,7 @@ class UIPanel:
 
     @property
     def bottom_cover(self):
-        return 0 if self.hidden else DOCK_HEIGHT + EDGE
+        return 0 if self.hidden else px(DOCK_HEIGHT) + px(EDGE)
 
     def toggle_hidden(self):
         self.hidden = not self.hidden
@@ -121,20 +121,20 @@ class UIPanel:
             slider.draw(surface)
         for slider in self.sliders:
             if slider.hovered and not slider.dragging:
-                slider.draw_hint(surface, self.dock.y - 8)
+                slider.draw_hint(surface, self.dock.y - px(8))
 
     def _draw_stats(self, surface, grid):
         _card(surface, self.stats)
-        x, middle = self.stats.x + 14, self.stats.centery
+        x, middle = self.stats.x + px(14), self.stats.centery
         total = grid.cols * grid.rows
-        art = sprites(28)
+        art = sprites(px(28))
         for image, label, state, color in (
             (art["tree"][1], "Trees", TREE, PINE),
             (art["fire"][0], "Burning", FIRE, FLAME_TEXT),
         ):
             surface.blit(image, image.get_rect(midleft=(x, middle)))
             share = grid.count(state) / total
-            x = text(surface, f"{label} {share:.1%}", 24, color, "Bold", midleft=(x + 36, middle)).right + 22
+            x = text(surface, f"{label} {share:.1%}", 24, color, "Bold", midleft=(x + px(36), middle)).right + px(22)
 
     def get_params(self):
         return {slider.key: slider.value for slider in self.sliders}
