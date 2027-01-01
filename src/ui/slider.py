@@ -40,11 +40,8 @@ class Slider:
         handle_color = ACCENT_HOVER if self.hovered else ACCENT_PRIMARY
         pygame.draw.circle(surface, handle_color, self._handle_rect().center, self.handle_radius)
         pygame.draw.circle(surface, ACCENT_BORDER, self._handle_rect().center, self.handle_radius, BORDER_THIN)
-        
-        if self.hovered:
-            self._draw_tooltip(surface)
     
-    def _draw_tooltip(self, surface):
+    def draw_tooltip(self, surface):
         tooltip_surf = self.tooltip_font.render(self.tooltip, True, TEXT_PRIMARY)
         padding = TOOLTIP_PADDING
         tooltip_width = tooltip_surf.get_width() + padding * 2

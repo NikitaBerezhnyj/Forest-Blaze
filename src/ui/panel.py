@@ -92,6 +92,10 @@ class UIPanel:
         self._draw_button(surface, self.reset_btn, BG_BUTTON, "Reset")
         self._draw_button(surface, self.exit_btn, COLOR_DANGER, "Exit to Menu")
 
+        for slider in self.sliders:
+            if slider.hovered:
+                slider.draw_tooltip(surface)
+
     def _draw_button(self, surface, rect, color, label):
         pygame.draw.rect(surface, color, rect, border_radius=RADIUS_MD)
         text = self.font.render(label, True, TEXT_PRIMARY)
