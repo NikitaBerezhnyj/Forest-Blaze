@@ -57,9 +57,9 @@ Alegreya Sans (SIL OFL, bundled in `src/assets/fonts`) in Regular, Bold and Extr
 
 ## Layout
 
-The forest is the whole window; the interface floats over it. Top left: a small card with the tree and burning share. Top right: zoom out, zoom in, Pause, Reset, Menu. Bottom centre: a card with four equal sliders, at most 1020px wide. Cards are parchment at 94% opacity with 14px corners.
+The forest is the whole window; the interface floats over it. Top left: a small card with the tree and burning share. Top right: zoom out, zoom in, Pause, Reset, Menu, Hide. Hide (or H) removes every card and leaves one "Show controls (H)" button in the top right corner. Bottom centre: a card with four equal sliders, at most 1020px wide. Cards are parchment at 94% opacity with 14px corners.
 
-Square tiles of a whole pixel size. At zoom 1 the whole forest fits the window; zoom goes up to 64px tiles, and dragging moves the map, including out from under the cards. The column and row count follows the window shape at start. Forest sizes are capped at 10,000 tiles so that tree shapes stay visible; below 6px, reachable only by shrinking the window mid-run, a tile is a flat block. The setup screen is split: a full-height parchment panel, 480px wide, holds the two-line title (the second word in flame), the options and Start, left-aligned with 56px margins and centred vertically; the rest is a forest that burns and regrows. Minimum window 1000×720.
+Square tiles of a whole pixel size. At zoom 1 the whole forest fits the window; zoom goes up to 64px tiles, and dragging moves a zoomed map, including out from under the cards; the full view does not move. The column and row count follows the window shape at start. Forest sizes are capped at 10,000 tiles so that tree shapes stay visible; below 6px, reachable only by shrinking the window mid-run, a tile is a flat block. The setup screen is split: a full-height parchment panel, 480px wide, holds the two-line title (the second word in flame), the options and Start, left-aligned with 56px margins and centred vertically; the rest is a forest that burns and regrows. Minimum window 1000×720.
 
 ## Elevation & Depth
 

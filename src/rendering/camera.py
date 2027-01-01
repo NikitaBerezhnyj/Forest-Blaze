@@ -19,6 +19,11 @@ class Camera:
         self.base = fit(self.grid, view)[0]
         self.reset()
 
+    def set_cover(self, top, bottom):
+        self.cover_top = top
+        self.cover_bottom = bottom
+        self.move(0, 0)
+
     def reset(self):
         self.zoom = 1.0
         self.size, self.left, self.top = fit(self.grid, self.view)
@@ -34,6 +39,9 @@ class Camera:
         self.move(0, 0)
 
     def move(self, dx, dy):
+        if self.size == self.base:
+            self.size, self.left, self.top = fit(self.grid, self.view)
+            return
         self.left = self._clamp(self.left + dx, self.size * self.grid.cols, self.view.width, 0, 0)
         self.top = self._clamp(
             self.top + dy, self.size * self.grid.rows, self.view.height, self.cover_top, self.cover_bottom

@@ -92,8 +92,9 @@ Once the project is running:
 1. Choose the forest size and how many trees it starts with, then press **Start forest** (or Enter).
 2. Drag the sliders at the bottom; hover one to see what it does.
 3. Press **Pause** (or Space) to freeze the forest, **Reset** to restore the sliders, **Menu** to start over.
-4. Zoom with the mouse wheel or the **−** / **+** buttons, drag the forest to move, press **0** to see all of it.
-5. Observe how small changes in probabilities affect global ecosystem dynamics.
+4. Zoom with the mouse wheel or the **−** / **+** buttons, drag the zoomed forest to move, press **0** to see all of it.
+5. Press **H** or **Hide** to clear the controls off the screen, and **H** again to bring them back.
+6. Observe how small changes in probabilities affect global ecosystem dynamics.
 
 This project can be used for:
 
