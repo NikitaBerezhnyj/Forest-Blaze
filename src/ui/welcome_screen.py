@@ -4,7 +4,7 @@ from rendering.camera import fit
 from rendering.renderer import draw_forest
 from rendering.sprites import sprites
 from simulation.grid import Grid
-from ui.theme import FLAME, INK, INK_SOFT, PARCHMENT, PINE, button, font, text
+from ui.theme import FLAME, INK, INK_SOFT, PARCHMENT, PINE, app_icon, button, font, text
 
 SIZES = (("Small", 1000), ("Medium", 2500), ("Large", 5000), ("Huge", 10000))
 DENSITIES = (0, 0.3, 0.5, 0.7)
@@ -49,7 +49,9 @@ class WelcomeScreen:
         pygame.draw.rect(surface, PARCHMENT, self.card, border_radius=20)
 
         center, top, left = self.card.centerx, self.card.y, self.card.x + 48
-        text(surface, "Forest Blaze", 64, INK, "ExtraBold", midtop=(center, top + 28))
+        title_x = center - (88 + font(64, "ExtraBold").size("Forest Blaze")[0]) // 2
+        surface.blit(app_icon(72, 16), (title_x, top + 30))
+        text(surface, "Forest Blaze", 64, INK, "ExtraBold", topleft=(title_x + 88, top + 28))
         text(surface, "Trees grow, lightning strikes, fire spreads.", 24, INK_SOFT, midtop=(center, top + 108))
         text(surface, "Watch the forest keep itself in balance.", 24, INK_SOFT, midtop=(center, top + 138))
 

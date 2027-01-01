@@ -1,3 +1,5 @@
+import sys
+
 import pygame
 
 from config import (
@@ -8,11 +10,19 @@ from config import (
     MIN_WINDOW_WIDTH,
 )
 from ui.simulation_screen import SimulationScreen
+from ui.theme import app_icon
 from ui.welcome_screen import WelcomeScreen
 
 
 def main():
+    # Without its own AppUserModelID, Windows shows the Python icon in the taskbar.
+    if sys.platform == "win32":
+        import ctypes
+
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("NikitaBerezhnyj.ForestBlaze")
+
     pygame.init()
+    pygame.display.set_icon(app_icon(256))
 
     window = pygame.display.set_mode((DEFAULT_WINDOW_WIDTH, DEFAULT_WINDOW_HEIGHT), pygame.RESIZABLE)
     pygame.display.set_caption("Forest Blaze")

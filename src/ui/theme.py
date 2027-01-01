@@ -20,12 +20,23 @@ TRACK = (207, 198, 174)
 INK = (42, 36, 32)
 INK_SOFT = (92, 82, 70)
 
-FONT_DIR = Path(__file__).resolve().parent.parent / "assets" / "fonts"
+ASSET_DIR = Path(__file__).resolve().parent.parent / "assets"
+FONT_DIR = ASSET_DIR / "fonts"
 
 
 @lru_cache(maxsize=None)
 def font(size, weight="Regular"):
     return pygame.font.Font(str(FONT_DIR / f"AlegreyaSans-{weight}.ttf"), size)
+
+
+@lru_cache(maxsize=None)
+def app_icon(size, radius=0):
+    icon = pygame.transform.smoothscale(pygame.image.load(str(ASSET_DIR / "icon" / "icon.png")), (size, size))
+    if radius:
+        mask = pygame.Surface((size, size), pygame.SRCALPHA)
+        pygame.draw.rect(mask, "white", mask.get_rect(), border_radius=radius)
+        icon.blit(mask, (0, 0), special_flags=pygame.BLEND_RGBA_MIN)
+    return icon
 
 
 def text(surface, content, size, color, weight="Regular", **anchor):
