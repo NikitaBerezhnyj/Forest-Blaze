@@ -21,6 +21,7 @@ INK_SOFT = (92, 82, 70)
 
 ASSET_DIR = Path(__file__).resolve().parent.parent / "assets"
 FONT_DIR = ASSET_DIR / "fonts"
+ICON_PATH = ASSET_DIR.parents[1] / "assets" / "icon" / "icon.png"
 
 
 @lru_cache(maxsize=None)
@@ -30,7 +31,7 @@ def font(size, weight="Regular"):
 
 @lru_cache(maxsize=None)
 def app_icon(size, radius=0):
-    icon = pygame.transform.smoothscale(pygame.image.load(str(ASSET_DIR / "icon" / "icon.png")), (size, size))
+    icon = pygame.transform.smoothscale(pygame.image.load(str(ICON_PATH)), (size, size))
     if radius:
         mask = pygame.Surface((size, size), pygame.SRCALPHA)
         pygame.draw.rect(mask, "white", mask.get_rect(), border_radius=radius)
