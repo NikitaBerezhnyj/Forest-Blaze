@@ -1,7 +1,7 @@
 # Forest Blaze
 
 <p align="center">
-    <img src="assets/icon/icon.svg" alt="Forest Blaze icon" width="25%">
+    <img src="assets/icon/icon.png" alt="Forest Blaze icon" width="25%">
 </p>
 
 Forest Blaze is an interactive simulation of a self-regulating forest ecosystem based on a stochastic cellular automaton model.  
