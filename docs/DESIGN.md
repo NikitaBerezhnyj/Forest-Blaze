@@ -1,0 +1,79 @@
+---
+name: Forest Blaze
+description: A forest you watch like a strategy game map
+colors:
+  meadow: "#8faa62"
+  pine-dark: "#1d3b22"
+  pine: "#2c5a2d"
+  pine-light: "#467a3a"
+  trunk: "#4a3422"
+  flame: "#ff7a1a"
+  flame-core: "#ffd64d"
+  fire-glow: "#ffe278"
+  flame-text: "#a83e06"
+  scorch: "#806c4e"
+  char: "#2a2420"
+  parchment: "#f4efe2"
+  parchment-dark: "#ded5bf"
+  track: "#cfc6ae"
+  ink: "#2a2420"
+  ink-soft: "#5c5246"
+typography:
+  display: { fontFamily: "Alegreya Sans", fontSize: "64px", fontWeight: 800 }
+  title: { fontFamily: "Alegreya Sans", fontSize: "36px", fontWeight: 800 }
+  reading: { fontFamily: "Alegreya Sans", fontSize: "26px", fontWeight: 700 }
+  body: { fontFamily: "Alegreya Sans", fontSize: "24px", fontWeight: 400 }
+  label: { fontFamily: "Alegreya Sans", fontSize: "22px", fontWeight: 700 }
+rounded:
+  control: "8px"
+  card: "20px"
+components:
+  button: { backgroundColor: "{colors.parchment-dark}", textColor: "{colors.ink}", rounded: "{rounded.control}", height: "44px" }
+  button-primary: { backgroundColor: "{colors.flame}", textColor: "{colors.ink}", rounded: "{rounded.control}", height: "64px" }
+  option-selected: { backgroundColor: "{colors.pine}", textColor: "{colors.parchment}", rounded: "{rounded.control}" }
+---
+
+# Design System: Forest Blaze
+
+## Overview
+
+**Creative North Star: the strategy game map.** The forest is the window; two flat parchment bars hold everything else. Trees, fire and burnt ground are drawn shapes, so a state is readable without a legend or a number.
+
+Source of truth: `src/ui/theme.py` (colours, type, button) and `src/rendering/sprites.py` (tiles).
+
+## Colors
+
+- **Meadow** is empty ground, light enough that trees stand out from it.
+- **Pines** (three shades) are trees; the variation keeps a dense forest from looking like a pattern.
+- **Flame, core and glow** are fire. Orange outside the forest means "act": Start forest, Resume.
+- **Scorch and char** mark where fire has just passed.
+- **Parchment and ink** are the interface.
+
+**The Shape Rule.** Every forest state differs in shape as well as colour.
+
+## Typography
+
+Alegreya Sans (SIL OFL, bundled in `src/assets/fonts`) in Regular, Bold and ExtraBold. Sizes are pygame font sizes. Nothing on screen is smaller than 18.
+
+## Layout
+
+Top bar 72px: name, tree and burning share, Pause, Reset, Menu. Bottom bar 112px: four equal sliders. The forest takes the rest, with square tiles of a whole pixel size. Its column and row count follows the window shape at start; resizing later only rescales tiles. Below 6px a tile is a flat block. The setup screen is one 640×600 card over a decorative forest. Minimum window 1000×720.
+
+## Elevation & Depth
+
+Flat. Bars and the card separate from the forest by value alone; no shadows.
+
+## Shapes
+
+Conifers are two stacked triangles on a trunk. Fire is a jagged flame on a rounded glow tile, alternating two frames every 140ms. A stump stands on a scorched tile for 30 steps. Controls have 8px corners.
+
+## Components
+
+Buttons lighten on hover. Sliders have a pine fill and a ring knob that grows on hover or drag; the whole track is clickable and a dark hint appears above the bottom bar. Paused shows a badge on the map and turns Pause into an orange Resume.
+
+## Do's and Don'ts
+
+- Do keep the forest the largest thing on screen.
+- Do draw icons from the same sprites as the map.
+- Don't add a sidebar or a third bar.
+- Don't use flame orange for decoration.

@@ -24,22 +24,11 @@ By adjusting parameters in real time, users can explore emergent dynamics, criti
 
 ## Features
 
-- Interactive graphical interface built with Pygame
-- Adjustable simulation parameters:
-  - Tree growth probability
-  - Lightning probability
-  - Fire spread probability
-  - Simulation speed
-- Real-time statistics:
-  - Tree count and percentage
-  - Fire count and percentage
-  - Empty cell count
-  - Total grid size
-- Multiple grid size options (50×50 up to 200×200)
-- Configurable initial tree density
-- Pause / Resume functionality
-- Reset parameters
-- Responsive window resizing with adaptive layout
+- A tile map where trees, flames and burnt stumps are drawn shapes
+- Live sliders for tree growth, lightning, fire spread and simulation speed
+- Share of trees and burning tiles
+- Four forest sizes (2,500 to 40,000 tiles) and a choice of starting tree density
+- Pause, slider reset and a resizable window
 
 ## Technologies Used
 
@@ -93,20 +82,12 @@ To get started with Forest Blaze, follow these steps:
 
 ## Usage
 
-Once the project is running, you can:
+Once the project is running:
 
-1. Choose a grid size and initial tree density from the welcome screen.
-2. Start the simulation.
-3. Adjust parameters using sliders:
-   - Tree Growth
-   - Lightning Chance
-   - Fire Spread
-   - Simulation Speed
-
-4. Pause and resume the simulation at any time.
-5. Reset parameters to default values.
-6. Return to the main menu and restart with different settings.
-7. Observe how small changes in probabilities affect global ecosystem dynamics.
+1. Choose the forest size and how many trees it starts with, then press **Start forest** (or Enter).
+2. Drag the sliders at the bottom; hover one to see what it does.
+3. Press **Pause** (or Space) to freeze the forest, **Reset** to restore the sliders, **Menu** to start over.
+4. Observe how small changes in probabilities affect global ecosystem dynamics.
 
 This project can be used for:
 
