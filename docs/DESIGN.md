@@ -37,7 +37,7 @@ components:
 
 ## Overview
 
-**Creative North Star: the strategy game map.** The forest is the window; two flat parchment bars hold everything else. Trees, fire and burnt ground are drawn shapes, so a state is readable without a legend or a number.
+**Creative North Star: the strategy game map.** The forest is the window; small parchment cards float over it. Trees, fire and burnt ground are drawn shapes, so a state is readable without a legend or a number.
 
 Source of truth: `src/ui/theme.py` (colours, type, button) and `src/rendering/sprites.py` (tiles).
 
@@ -57,11 +57,13 @@ Alegreya Sans (SIL OFL, bundled in `src/assets/fonts`) in Regular, Bold and Extr
 
 ## Layout
 
-Top bar 72px: name, tree and burning share, Pause, Reset, Menu. Bottom bar 112px: four equal sliders. The forest takes the rest, with square tiles of a whole pixel size. Its column and row count follows the window shape at start; resizing later only rescales tiles. Forest sizes are capped at 10,000 tiles so that tiles stay at least 7px at the minimum window; below 6px, reachable only by shrinking the window mid-run, a tile is a flat block. The setup screen is one 640×600 card over a decorative forest. Minimum window 1000×720.
+The forest is the whole window; the interface floats over it. Top left: a small card with the tree and burning share. Top right: zoom out, zoom in, Pause, Reset, Menu. Bottom centre: a card with four equal sliders, at most 1020px wide. Cards are parchment at 94% opacity with 14px corners.
+
+Square tiles of a whole pixel size. At zoom 1 the whole forest fits the window; zoom goes up to 64px tiles, and dragging moves the map, including out from under the cards. The column and row count follows the window shape at start. Forest sizes are capped at 10,000 tiles so that tree shapes stay visible; below 6px, reachable only by shrinking the window mid-run, a tile is a flat block. The setup screen is one 640×600 card over a decorative forest. Minimum window 1000×720.
 
 ## Elevation & Depth
 
-Flat. Bars and the card separate from the forest by value alone; no shadows.
+Flat. Cards separate from the forest by value alone; no shadows.
 
 ## Shapes
 
@@ -69,11 +71,11 @@ Conifers are two stacked triangles on a trunk. Fire is a jagged flame on a round
 
 ## Components
 
-Buttons lighten on hover. Sliders have a pine fill and a ring knob that grows on hover or drag; the whole track is clickable and a dark hint appears above the bottom bar. Paused shows a badge on the map and turns Pause into an orange Resume.
+Buttons lighten on hover. Sliders have a pine fill and a ring knob that grows on hover or drag; the whole track is clickable and a dark hint appears above the slider card. Paused shows a badge on the map and turns Pause into an orange Resume.
 
 ## Do's and Don'ts
 
 - Do keep the forest the largest thing on screen.
 - Do draw icons from the same sprites as the map.
-- Don't add a sidebar or a third bar.
+- Don't add a sidebar or full-width bars.
 - Don't use flame orange for decoration.

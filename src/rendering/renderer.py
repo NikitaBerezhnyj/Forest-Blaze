@@ -7,18 +7,20 @@ from ui.theme import MEADOW
 FLICKER_MS = 140
 
 
-def draw_forest(surface, grid, area):
-    surface.fill(MEADOW, area)
-    size = max(1, min(area.width // grid.cols, area.height // grid.rows))
-    left = area.x + (area.width - size * grid.cols) // 2
-    top = area.y + (area.height - size * grid.rows) // 2
+def draw_forest(surface, grid, size, left, top):
+    surface.fill(MEADOW)
     art = sprites(size)
     trees, flames, stump = art["tree"], art["fire"], art["stump"]
     frame = pygame.time.get_ticks() // FLICKER_MS
+    width, height = surface.get_size()
+    columns = range(max(0, -left // size), min(grid.cols, (width - left) // size + 1))
+    rows = range(max(0, -top // size), min(grid.rows, (height - top) // size + 1))
 
     blits = []
-    for x, column in enumerate(grid.cells):
-        for y, state in enumerate(column):
+    for x in columns:
+        column = grid.cells[x]
+        for y in rows:
+            state = column[y]
             if state == TREE:
                 image = trees[(x * 7 + y * 13) % len(trees)]
             elif state != EMPTY:
