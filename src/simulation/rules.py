@@ -1,5 +1,8 @@
 import random
-from .grid import EMPTY, TREE, FIRE
+
+from config import STUMP_STEPS
+from .grid import EMPTY, FIRE, TREE
+
 
 class Simulation:
     def __init__(self, grid, params):
@@ -7,18 +10,19 @@ class Simulation:
         self.params = params
 
     def step(self):
-        size = self.grid.size
-        new_cells = [row[:] for row in self.grid.cells]
-        
-        if random.random() < self.params["p_lightning"]:
-            lx = random.randrange(size)
-            ly = random.randrange(size)
-            if self.grid.cells[lx][ly] == TREE:
-                new_cells[lx][ly] = FIRE
+        grid = self.grid
+        grid.steps += 1
+        new_cells = [column[:] for column in grid.cells]
 
-        for x in range(size):
-            for y in range(size):
-                state = self.grid.cells[x][y]
+        if random.random() < self.params["p_lightning"]:
+            x = random.randrange(grid.cols)
+            y = random.randrange(grid.rows)
+            if grid.cells[x][y] == TREE:
+                new_cells[x][y] = FIRE
+
+        for x in range(grid.cols):
+            for y in range(grid.rows):
+                state = grid.cells[x][y]
 
                 if state == EMPTY:
                     if random.random() < self.params["p_grow"]:
@@ -26,9 +30,10 @@ class Simulation:
 
                 elif state == FIRE:
                     new_cells[x][y] = EMPTY
-                    for nx, ny in self.grid.neighbors(x, y):
-                        if self.grid.cells[nx][ny] == TREE:
-                            if random.random() < self.params["p_spread"]:
-                                new_cells[nx][ny] = FIRE
+                    grid.burnt_at[x, y] = grid.steps
+                    for nx, ny in grid.neighbors(x, y):
+                        if grid.cells[nx][ny] == TREE and random.random() < self.params["p_spread"]:
+                            new_cells[nx][ny] = FIRE
 
-        self.grid.cells = new_cells
+        grid.burnt_at = {cell: step for cell, step in grid.burnt_at.items() if grid.steps - step < STUMP_STEPS}
+        grid.cells = new_cells

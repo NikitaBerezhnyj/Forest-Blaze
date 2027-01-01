@@ -1,0 +1,42 @@
+from functools import lru_cache
+from pathlib import Path
+
+import pygame
+
+MEADOW = (143, 170, 98)
+SCORCH = (128, 108, 78)
+FIRE_GLOW = (255, 226, 120)
+PINE_DARK = (29, 59, 34)
+PINE = (44, 90, 45)
+PINE_LIGHT = (70, 122, 58)
+TRUNK = (74, 52, 34)
+FLAME = (255, 122, 26)
+FLAME_CORE = (255, 214, 77)
+FLAME_TEXT = (168, 62, 6)
+CHAR = (42, 36, 32)
+PARCHMENT = (244, 239, 226)
+PARCHMENT_DARK = (222, 213, 191)
+TRACK = (207, 198, 174)
+INK = (42, 36, 32)
+INK_SOFT = (92, 82, 70)
+
+FONT_DIR = Path(__file__).resolve().parent.parent / "assets" / "fonts"
+
+
+@lru_cache(maxsize=None)
+def font(size, weight="Regular"):
+    return pygame.font.Font(str(FONT_DIR / f"AlegreyaSans-{weight}.ttf"), size)
+
+
+def text(surface, content, size, color, weight="Regular", **anchor):
+    image = font(size, weight).render(content, True, color)
+    rect = image.get_rect(**anchor)
+    surface.blit(image, rect)
+    return rect
+
+
+def button(surface, rect, label, fill=PARCHMENT_DARK, color=INK, size=22):
+    if rect.collidepoint(pygame.mouse.get_pos()):
+        fill = tuple(min(255, channel + 14) for channel in fill)
+    pygame.draw.rect(surface, fill, rect, border_radius=8)
+    text(surface, label, size, color, "Bold", center=rect.center)
