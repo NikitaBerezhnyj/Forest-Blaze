@@ -1,3 +1,4 @@
+import sys
 from functools import lru_cache
 from pathlib import Path
 
@@ -21,7 +22,9 @@ INK_SOFT = (92, 82, 70)
 
 ASSET_DIR = Path(__file__).resolve().parent.parent / "assets"
 FONT_DIR = ASSET_DIR / "fonts"
-ICON_PATH = ASSET_DIR.parents[1] / "assets" / "icon" / "icon.png"
+# A packaged build holds the fonts and the icon in one assets folder; the repository keeps them apart.
+ICON_DIR = ASSET_DIR if getattr(sys, "frozen", False) else ASSET_DIR.parents[1] / "assets"
+ICON_PATH = ICON_DIR / "icon" / "icon.png"
 
 
 _scale = 1.0
