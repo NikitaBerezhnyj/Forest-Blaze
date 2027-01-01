@@ -2,12 +2,13 @@ import pygame
 from config import *
 
 class Slider:
-    def __init__(self, x, y, width, min_val, max_val, value, label, tooltip=""):
-        self.rect = pygame.Rect(x, y, width, SLIDER_TRACK_HEIGHT)
+    def __init__(self, key, label, min_val, max_val, value, tooltip):
+        self.rect = pygame.Rect(0, 0, 0, SLIDER_TRACK_HEIGHT)
         self.handle_radius = SLIDER_HANDLE_RADIUS
         self.min = min_val
         self.max = max_val
         self.value = value
+        self.key = key
         self.label = label
         self.tooltip = tooltip
         self.dragging = False
@@ -30,9 +31,8 @@ class Slider:
                 ratio = (x - self.rect.left) / self.rect.width
                 self.value = self.min + ratio * (self.max - self.min)
     
-    def draw(self, surface, font, label_override=None):
-        label_text = label_override if label_override else self.label
-        label_surf = font.render(f"{label_text}: {self.value:.4f}", True, TEXT_SECONDARY)
+    def draw(self, surface, font):
+        label_surf = font.render(f"{self.label}: {self.value:.4f}", True, TEXT_SECONDARY)
         surface.blit(label_surf, (self.rect.x, self.rect.y - SLIDER_TRACK_HEIGHT - SPACE_SM))
         
         pygame.draw.rect(surface, BG_BUTTON, self.rect, border_radius=RADIUS_SM)
@@ -40,11 +40,8 @@ class Slider:
         handle_color = ACCENT_HOVER if self.hovered else ACCENT_PRIMARY
         pygame.draw.circle(surface, handle_color, self._handle_rect().center, self.handle_radius)
         pygame.draw.circle(surface, ACCENT_BORDER, self._handle_rect().center, self.handle_radius, BORDER_THIN)
-        
-        if self.hovered and self.tooltip:
-            self._draw_tooltip(surface)
     
-    def _draw_tooltip(self, surface):
+    def draw_tooltip(self, surface):
         tooltip_surf = self.tooltip_font.render(self.tooltip, True, TEXT_PRIMARY)
         padding = TOOLTIP_PADDING
         tooltip_width = tooltip_surf.get_width() + padding * 2
