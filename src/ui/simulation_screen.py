@@ -81,7 +81,7 @@ class SimulationScreen:
         draw_forest(surface, self.grid, self.camera.size, self.camera.left, self.camera.top)
         if self.panel.paused:
             badge = pygame.Rect(0, 0, 130, 44)
-            badge.midtop = (self.view.centerx, 14)
+            badge.midtop = (self.view.centerx, self.panel.top_cover + 12)
             pygame.draw.rect(surface, CHAR, badge, border_radius=22)
             text(surface, "Paused", 24, PARCHMENT, "Bold", center=badge.center)
         self.panel.draw(surface, self.grid)

@@ -27,6 +27,7 @@ typography:
 rounded:
   control: "8px"
   card: "20px"
+  floating-card: "14px"
 components:
   button: { backgroundColor: "{colors.parchment-dark}", textColor: "{colors.ink}", rounded: "{rounded.control}", height: "44px" }
   button-primary: { backgroundColor: "{colors.flame}", textColor: "{colors.ink}", rounded: "{rounded.control}", height: "64px" }
