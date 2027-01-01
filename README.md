@@ -40,6 +40,15 @@ By adjusting parameters in real time, users can explore emergent dynamics, criti
 - **Python 3.11 – 3.13** (`pygame 2.6.1` does not install on Python 3.14)
 - **pygame**
 
+## Download
+
+Ready-made builds are attached to every [release](https://github.com/NikitaBerezhnyj/Forest-Blaze/releases):
+
+- **Windows:** `windows-x64-setup.exe` (installer) or `windows-x64.zip` (portable)
+- **Linux:** `.AppImage`, `.deb` or `.rpm`
+
+The builds are not signed, so Windows may warn on first launch.
+
 ## Getting Started
 
 To get started with Forest Blaze, follow these steps:
@@ -102,6 +111,16 @@ This project can be used for:
 - Studying stochastic processes
 - Educational purposes in physics, mathematics, and computer science
 - Experimentation with cellular automata models
+
+## Development
+
+```bash
+pip install -r requirements-dev.txt
+ruff check .
+ruff format --check .
+```
+
+A release is published when a push to `main` carries a new `version` in `pyproject.toml`.
 
 ## License & Community Guidelines
 
