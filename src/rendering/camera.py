@@ -30,7 +30,7 @@ class Camera:
 
     def zoom_by(self, notches, anchor):
         max_zoom = max(1.0, MAX_TILE / self.base)
-        self.zoom = max(1.0, min(max_zoom, self.zoom * ZOOM_STEP ** notches))
+        self.zoom = max(1.0, min(max_zoom, self.zoom * ZOOM_STEP**notches))
         size = round(self.base * self.zoom)
         scale = size / self.size
         self.left = round(anchor[0] - (anchor[0] - self.left) * scale)

@@ -1,0 +1,11 @@
+[project]
+name = "forest-blaze"
+version = "1.0.0"
+requires-python = ">=3.11,<3.14"
+
+[tool.ruff]
+line-length = 120
+src = ["src"]
+
+[tool.ruff.lint]
+extend-select = ["I"]

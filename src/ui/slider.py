@@ -45,7 +45,9 @@ class Slider:
 
         x = self.rect.x + round((self.value - self.min) / (self.max - self.min) * self.rect.width)
         pygame.draw.rect(surface, TRACK, self.rect, border_radius=px(4))
-        pygame.draw.rect(surface, PINE, (self.rect.x, self.rect.y, x - self.rect.x, self.rect.height), border_radius=px(4))
+        pygame.draw.rect(
+            surface, PINE, (self.rect.x, self.rect.y, x - self.rect.x, self.rect.height), border_radius=px(4)
+        )
         radius = px(KNOB_RADIUS + 2 if self.hovered or self.dragging else KNOB_RADIUS)
         pygame.draw.circle(surface, PINE, (x, self.rect.centery), radius)
         pygame.draw.circle(surface, PARCHMENT, (x, self.rect.centery), radius - px(5))

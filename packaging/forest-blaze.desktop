@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Forest Blaze
+Comment=Watch a forest regulate itself
+Exec=forest-blaze
+Icon=forest-blaze
+Categories=Science;Education;
+Terminal=false

@@ -1,0 +1,17 @@
+name: forest-blaze
+arch: amd64
+version: ${VERSION}
+maintainer: NikitaBerezhnyj <NikitaBerezhnyj@users.noreply.github.com>
+description: Interactive simulation of a self-regulating forest ecosystem
+homepage: https://github.com/NikitaBerezhnyj/Forest-Blaze
+contents:
+  - src: dist/forest-blaze/
+    dst: /opt/forest-blaze
+    type: tree
+  - src: /opt/forest-blaze/forest-blaze
+    dst: /usr/bin/forest-blaze
+    type: symlink
+  - src: packaging/forest-blaze.desktop
+    dst: /usr/share/applications/forest-blaze.desktop
+  - src: assets/icon/icon.png
+    dst: /usr/share/icons/hicolor/1024x1024/apps/forest-blaze.png

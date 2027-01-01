@@ -1,4 +1,5 @@
-from functools import lru_cache
+import sys
+from functools import cache
 from pathlib import Path
 
 import pygame
@@ -21,7 +22,9 @@ INK_SOFT = (92, 82, 70)
 
 ASSET_DIR = Path(__file__).resolve().parent.parent / "assets"
 FONT_DIR = ASSET_DIR / "fonts"
-ICON_PATH = ASSET_DIR.parents[1] / "assets" / "icon" / "icon.png"
+# A packaged build holds the fonts and the icon in one assets folder; the repository keeps them apart.
+ICON_DIR = ASSET_DIR if getattr(sys, "frozen", False) else ASSET_DIR.parents[1] / "assets"
+ICON_PATH = ICON_DIR / "icon" / "icon.png"
 
 
 _scale = 1.0
@@ -36,7 +39,7 @@ def px(value):
     return round(value * _scale)
 
 
-@lru_cache(maxsize=None)
+@cache
 def _load_font(size, weight):
     return pygame.font.Font(str(FONT_DIR / f"AlegreyaSans-{weight}.ttf"), size)
 
@@ -45,7 +48,7 @@ def font(size, weight="Regular"):
     return _load_font(px(size), weight)
 
 
-@lru_cache(maxsize=None)
+@cache
 def app_icon(size, radius=0):
     icon = pygame.transform.smoothscale(pygame.image.load(str(ICON_PATH)), (size, size))
     if radius:

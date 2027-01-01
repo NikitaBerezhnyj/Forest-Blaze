@@ -10,8 +10,7 @@ class Grid:
         self.cols = cols
         self.rows = rows
         self.cells = [
-            [TREE if random.random() < initial_tree_density else EMPTY for _ in range(rows)]
-            for _ in range(cols)
+            [TREE if random.random() < initial_tree_density else EMPTY for _ in range(rows)] for _ in range(cols)
         ]
         self.burnt_at = {}
         self.steps = 0
