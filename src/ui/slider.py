@@ -1,5 +1,19 @@
 import pygame
-from config import *
+from config import (
+    ACCENT_BORDER,
+    ACCENT_HOVER,
+    ACCENT_PRIMARY,
+    BG_BUTTON,
+    BORDER_THIN,
+    RADIUS_SM,
+    SLIDER_HANDLE_RADIUS,
+    SLIDER_TRACK_HEIGHT,
+    SPACE_SM,
+    SPACE_XS,
+    TEXT_PRIMARY,
+    TEXT_SECONDARY,
+    TOOLTIP_PADDING,
+)
 
 class Slider:
     def __init__(self, key, label, min_val, max_val, value, tooltip):
