@@ -74,6 +74,10 @@ Conifers are two stacked triangles on a trunk. Fire is a jagged flame on a round
 
 Buttons lighten on hover. Sliders have a pine fill and a ring knob that grows on hover or drag; the whole track is clickable and a dark hint appears above the slider card. Paused shows a badge on the map and turns Pause into an orange Resume.
 
+## App icon
+
+One mark split by a seam, half pine and half flame, on a deep pine ground. Source: `src/assets/icon/icon.svg`; `icon.png` beside it is its 1024px render, used for the window, the taskbar, the setup card and the README.
+
 ## Do's and Don'ts
 
 - Do keep the forest the largest thing on screen.
