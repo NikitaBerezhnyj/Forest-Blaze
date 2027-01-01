@@ -38,7 +38,11 @@ class SimulationScreen:
         self.camera.resize(self.view, self.panel.top_cover, self.panel.bottom_cover)
 
     def handle_event(self, event):
+        was_hidden = self.panel.hidden
         self.panel.handle_event(event)
+        if self.panel.hidden != was_hidden:
+            self.camera.set_cover(self.panel.top_cover, self.panel.bottom_cover)
+            return
 
         if event.type == pygame.MOUSEWHEEL:
             self.camera.zoom_by(event.y, pygame.mouse.get_pos())
@@ -50,9 +54,9 @@ class SimulationScreen:
             elif event.key in (pygame.K_0, pygame.K_KP_0):
                 self.camera.reset()
         elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
-            if self.panel.buttons["zoom_in"].collidepoint(event.pos):
+            if not self.panel.hidden and self.panel.buttons["zoom_in"].collidepoint(event.pos):
                 self.camera.zoom_by(1, self.view.center)
-            elif self.panel.buttons["zoom_out"].collidepoint(event.pos):
+            elif not self.panel.hidden and self.panel.buttons["zoom_out"].collidepoint(event.pos):
                 self.camera.zoom_by(-1, self.view.center)
             else:
                 self.dragging_map = not self.panel.covers(event.pos)

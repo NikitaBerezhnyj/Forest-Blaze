@@ -17,7 +17,7 @@ SLIDERS = (
     ("p_spread", "Fire spread", 0.0, 1.0, "Chance that fire jumps to a neighbouring tree", lambda v: f"{v:.0%}"),
     ("sim_speed", "Speed", 1, 120, "Simulation steps per second", lambda v: f"{v:.0f} steps/s"),
 )
-BUTTONS = (("zoom_out", 48), ("zoom_in", 48), ("pause", 110), ("reset", 90), ("menu", 90))
+BUTTONS = (("zoom_out", 48), ("zoom_in", 48), ("pause", 110), ("reset", 90), ("menu", 90), ("hide", 104))
 
 
 def _card(surface, rect):
@@ -27,9 +27,6 @@ def _card(surface, rect):
 
 
 class UIPanel:
-    top_cover = EDGE + 52
-    bottom_cover = EDGE + DOCK_HEIGHT
-
     def __init__(self, params):
         self.defaults = dict(params)
         self.sliders = [
@@ -37,11 +34,12 @@ class UIPanel:
             for key, label, low, high, hint, format_value in SLIDERS
         ]
         self.paused = False
+        self.hidden = False
         self.exit_requested = False
 
     def resize(self, width, height):
         dock_width = min(DOCK_MAX_WIDTH, width - EDGE * 2)
-        self.dock = pygame.Rect((width - dock_width) // 2, height - self.bottom_cover, dock_width, DOCK_HEIGHT)
+        self.dock = pygame.Rect((width - dock_width) // 2, height - EDGE - DOCK_HEIGHT, dock_width, DOCK_HEIGHT)
         self.stats = pygame.Rect(EDGE, EDGE, 390, 52)
 
         slider_width = (dock_width - DOCK_PADDING * (len(self.sliders) + 1)) // len(self.sliders)
@@ -54,19 +52,46 @@ class UIPanel:
         for name, button_width in reversed(BUTTONS):
             self.buttons[name] = pygame.Rect(right - button_width, EDGE, button_width, 48)
             right -= button_width + BUTTON_GAP
+        self.show_btn = pygame.Rect(width - EDGE - 200, EDGE, 200, 48)
+
+    @property
+    def top_cover(self):
+        return 0 if self.hidden else self.stats.bottom
+
+    @property
+    def bottom_cover(self):
+        return 0 if self.hidden else DOCK_HEIGHT + EDGE
+
+    def toggle_hidden(self):
+        self.hidden = not self.hidden
+        for slider in self.sliders:
+            slider.dragging = slider.hovered = False
 
     def covers(self, pos):
+        if self.hidden:
+            return self.show_btn.collidepoint(pos)
         return any(rect.collidepoint(pos) for rect in (self.dock, self.stats, *self.buttons.values()))
 
     def handle_event(self, event):
+        if event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_SPACE:
+                self.paused = not self.paused
+            elif event.key == pygame.K_h:
+                self.toggle_hidden()
+
+        clicked = event.type == pygame.MOUSEBUTTONDOWN and event.button == 1
+        if self.hidden:
+            if clicked and self.show_btn.collidepoint(event.pos):
+                self.toggle_hidden()
+            return
+
         for slider in self.sliders:
             slider.handle_event(event)
 
-        if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
-            self.paused = not self.paused
-
-        if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
-            if self.buttons["pause"].collidepoint(event.pos):
+        if clicked:
+            if self.buttons["hide"].collidepoint(event.pos):
+                self.toggle_hidden()
+            elif self.buttons["pause"].collidepoint(event.pos):
                 self.paused = not self.paused
             elif self.buttons["reset"].collidepoint(event.pos):
                 for slider in self.sliders:
@@ -75,6 +100,10 @@ class UIPanel:
                 self.exit_requested = True
 
     def draw(self, surface, grid):
+        if self.hidden:
+            button(surface, self.show_btn, "Show controls (H)", fill=PARCHMENT, size=20)
+            return
+
         self._draw_stats(surface, grid)
 
         button(surface, self.buttons["zoom_out"], "\u2212", fill=PARCHMENT, size=30)
@@ -85,6 +114,7 @@ class UIPanel:
             button(surface, self.buttons["pause"], "Pause", fill=PARCHMENT)
         button(surface, self.buttons["reset"], "Reset", fill=PARCHMENT)
         button(surface, self.buttons["menu"], "Menu", fill=PARCHMENT)
+        button(surface, self.buttons["hide"], "Hide (H)", fill=PARCHMENT)
 
         _card(surface, self.dock)
         for slider in self.sliders:
