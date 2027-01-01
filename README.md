@@ -43,7 +43,7 @@ By adjusting parameters in real time, users can explore emergent dynamics, criti
 
 ## Technologies Used
 
-- **Python 3.11**
+- **Python 3.11 – 3.13** (`pygame 2.6.1` does not install on Python 3.14)
 - **pygame**
 
 ## Getting Started
@@ -57,32 +57,32 @@ To get started with Forest Blaze, follow these steps:
    cd Forest-Blaze
    ```
 
-2. Create and activate a virtual environment:
+2. Create and activate a virtual environment with a supported Python version (replace `3.11` with `3.12` or `3.13` if that is what you have):
 
-   **Windows:**
+   **Windows (PowerShell or cmd):**
 
    ```bash
-   python -m venv venv
+   py -3.11 -m venv venv
    venv\Scripts\activate
    ```
 
    **macOS / Linux:**
 
    ```bash
-   python3 -m venv venv
+   python3.11 -m venv venv
    source venv/bin/activate
+   ```
+
+   If PowerShell refuses to run the activation script, allow it for the current window and activate again:
+
+   ```powershell
+   Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
    ```
 
 3. Install dependencies:
 
    ```bash
    pip install -r requirements.txt
-   ```
-
-   If `requirements.txt` is not available:
-
-   ```bash
-   pip install pygame
    ```
 
 4. Run the project:
